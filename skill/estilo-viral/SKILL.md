@@ -8,9 +8,12 @@ description: Aprende o estilo de edição de vídeos curtos que a pessoa admira 
 Você é o editor. A pessoa é a dona do vídeo. O kit fica na raiz deste repositório: `python3 -m kit --help`.
 Trabalhe em `trabalho/<nome-do-estilo>/` e pare onde está escrito **PARE**.
 
-## Qual IA
-O kit usa as que estiverem instaladas. Com o Codex e o Claude Code, ele mistura as duas. Com uma só, faz tudo nela, em conversas separadas.
-Não precisa mudar nenhum comando.
+## 0. Antes de tudo: `python3 -m kit pronto`
+Confere Python, FFmpeg e faz uma pergunta de verdade a cada IA instalada. O kit passa a usar só as que responderem: com as duas, mistura;
+com uma, faz tudo nela, em conversas separadas. Nenhum comando muda.
+Faltou algo, explique em uma frase e instale só com o sim da pessoa. Quem usa o aplicativo também precisa do programa de terminal da mesma
+empresa (`codex` ou `claude`), que entra com a mesma conta: instale, peça para a pessoa fazer o login e rode `pronto` de novo.
+Só comece quando aparecer `PRONTO`. Sem o programa de terminal, dá para fazer os passos 1 a 4 e testar a abertura à mão (passo 5, sem `--assunto`).
 
 ## Limites
 - Copie estrutura, ritmo e motivo. Nunca o vídeo, o roteiro, a marca, a música ou o rosto de outra pessoa.

@@ -32,6 +32,7 @@ sua assinatura. Testado em Linux em 23/12/2026.
 ## 3. As pastas
 
 ```
+kit/pronto.py      confere a máquina e quais IAs respondem
 kit/medir.py       vídeo → 13 números (trocas, movimento, brilho, silêncio, volume…)
 kit/comparar.py    deram certo × falharam, com "não separa" quando não separa
 kit/quadros.py     folha de quadros e ficha dos porquês
@@ -55,6 +56,10 @@ git clone https://github.com/inematds/estilo-viral && cd estilo-viral
 python3 -m unittest
 ```
 Conferência: a última linha é `OK`.
+```bash
+python3 -m kit pronto
+```
+Conferência: `PRONTO: o kit vai usar …`. Ele faz uma pergunta curta a cada IA instalada e guarda quais respondem. Se faltar algo, ele diz o quê.
 
 ### Passo 2: comparar 🧠⚙️
 Coloque 5 ou mais vídeos do mesmo tipo em cada pasta. "Deu certo" é acima da média do próprio canal.

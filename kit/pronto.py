@@ -1,0 +1,41 @@
+"""Passo 0: o que falta nesta máquina? Pergunta de verdade a cada IA, porque instalada não é o mesmo que com acesso."""
+import shutil
+import sys
+
+from .comum import IAS, gravar, perguntar, rodar
+
+
+def conferir():
+    faltas = []
+
+    def linha(ok, texto, conserto=""):
+        print(f"  {'ok   ' if ok else 'FALTA'} {texto}" + (f" → {conserto}" if not ok and conserto else ""))
+        return ok
+
+    if not linha(sys.version_info >= (3, 10), f"Python {sys.version.split()[0]}", "instale o Python 3.10 ou mais novo"):
+        faltas.append("Python")
+    tem = all(shutil.which(p) for p in ("ffmpeg", "ffprobe"))
+    if not linha(tem, "FFmpeg", "instale o FFmpeg (https://ffmpeg.org)"):
+        faltas.append("FFmpeg")
+    elif not linha(" ass " in rodar(["ffmpeg", "-hide_banner", "-filters"]), "FFmpeg com legendas", "instale uma versão do FFmpeg com libass"):
+        faltas.append("legendas do FFmpeg")
+    respondem = []
+    for ia in ("codex", "claude"):
+        if not shutil.which(ia):
+            print(f"  -     {ia}: não instalado")
+            continue
+        try:
+            perguntar(ia, "Responda só: ok", limite=120)
+            respondem.append(ia)
+            linha(True, f"{ia}: respondeu pela sua assinatura")
+        except RuntimeError as e:
+            linha(False, f"{ia}: instalado, mas não respondeu ({str(e)[-160:]})", f"entre com a sua conta (abra o {ia} uma vez); se você não assina, ignore")
+    gravar(IAS, {"respondem": respondem})
+    if not respondem:
+        faltas.append("uma IA que responda (codex ou claude no terminal)")
+        print("        O aplicativo sozinho não basta: o kit chama o programa de terminal da mesma empresa, com a mesma conta.")
+    if faltas:
+        print("AINDA NÃO: falta " + ", ".join(faltas))
+        return 1
+    print("PRONTO: o kit vai usar " + " e ".join(respondem))
+    return 0

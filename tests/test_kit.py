@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from kit import comparar, comum, gancho, juri, montar, plano, quadros, regras
+from kit import comparar, comum, gancho, juri, montar, plano, pronto, quadros, regras
 from kit.__main__ import main
 from kit.medir import MEDIDAS, medir
 
@@ -233,10 +233,24 @@ class ComIA(Base):
 
     def test_uma_ia_so_faz_os_tres_papeis(self):
         f = self.grava("u.json", REGRAS)
-        with mock.patch.object(comum.shutil, "which", side_effect=lambda p: "/x" if p in ("claude", "ffmpeg", "ffprobe") else None), \
+        with mock.patch.object(comum, "IAS", self.d / "nada.json"), mock.patch.object(comum.shutil, "which", side_effect=lambda p: "/x" if p in ("claude", "ffmpeg", "ffprobe") else None), \
                 mock.patch.object(juri, "perguntar", return_value='{"aprova": true, "nota": 9}') as m:
             self.assertEqual(quieto(juri.rodar_juri, self.rapido, f, self.d / "ju")[0], 0)
         self.assertEqual([c.args[0] for c in m.call_args_list], ["claude"] * 3)
+
+    def test_pronto_guarda_so_quem_responde(self):
+        ias = self.d / "ias.json"
+        def pergunta(ia, *a, **k):
+            if ia == "codex":
+                raise RuntimeError("sem assinatura")
+            return "ok"
+        with mock.patch.object(pronto, "IAS", ias), mock.patch.object(comum, "IAS", ias), mock.patch.object(pronto, "perguntar", side_effect=pergunta), \
+                mock.patch.object(comum.shutil, "which", return_value="/x"):
+            r, txt = quieto(pronto.conferir)
+            self.assertEqual((r, comum.motores_prontos()), (0, ["claude"]))
+            self.assertIn("não respondeu", txt)
+            with mock.patch.object(pronto, "perguntar", side_effect=RuntimeError("fora")):
+                self.assertEqual(quieto(pronto.conferir)[0], 1)
 
     def test_juri_para_no_teto(self):
         f = self.grava("t.json", REGRAS)

@@ -8,6 +8,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+IAS = Path("trabalho/ias.json")   # gravado pelo `kit pronto`
 VIDEOS = {".mp4", ".mov", ".mkv", ".webm", ".m4v"}
 
 
@@ -71,8 +72,10 @@ def extrai_json(texto):
 
 
 def motores_prontos():
-    """As IAs instaladas nesta máquina, Codex primeiro. Com uma só, o kit inteiro roda nela."""
+    """As IAs que responderam no `kit pronto` (sem ele, as instaladas). Com uma só, o kit inteiro roda nela."""
     achados = [m for m in ("codex", "claude") if shutil.which(m)]
+    if IAS.is_file():
+        achados = [m for m in ler(IAS).get("respondem", []) if m in achados] or achados
     if not achados:
         sys.exit("não achei o codex nem o claude. Instale um deles e entre com a sua assinatura.")
     return achados

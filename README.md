@@ -33,12 +33,13 @@ Copie o motivo e a estrutura, nunca a cena, a marca ou o rosto de outra pessoa. 
 
 ## Instalação técnica
 
-**Precisa:** Python 3.10+, FFmpeg (com `ffprobe`) e o `codex` ou o `claude` já com login da assinatura. O `kit/` usa só a biblioteca
+**Precisa:** Python 3.10+, FFmpeg (com `ffprobe`) e o `codex` ou o `claude` de terminal, já com login da assinatura (o aplicativo sozinho não basta). O `kit/` usa só a biblioteca
 padrão. O exemplo (`exemplo/montar.py`) usa também o Pillow. Testado em Linux, com Python 3.12, em 23/12/2026.
 
 ```bash
 git clone https://github.com/inematds/estilo-viral && cd estilo-viral
 python3 -m unittest        # testes com vídeo sintético; a IA é simulada e não gasta cota
+python3 -m kit pronto      # confere Python, FFmpeg e se a sua IA responde (1 pergunta curta a cada uma)
 python3 -m kit --help
 ```
 
@@ -61,7 +62,7 @@ Rode os comandos a partir da raiz deste repositório.
 
 Saídas: `0` aprovado · `1` reprovado · `2` a IA não respondeu (não vale como aprovação) · `3` chegou ao teto de 4 rodadas.
 
-- **Só tem uma das IAs?** O kit percebe e faz tudo com ela, em conversas separadas. Para escolher: `--leitor` no `gancho` e
+- **Só tem uma das IAs?** O `pronto` descobre quais respondem pela sua assinatura, e o kit faz tudo com elas, em conversas separadas. Para escolher: `--leitor` no `gancho` e
   `--motores` no `juri` (ordem: clareza, ritmo, estilo).
 - **Montar:** cada cena do plano aponta um `arquivo` (foto ou vídeo), um `texto` para a tela e, em vídeo, o `inicio`. As vozes são
   `1.wav`, `2.wav`… (ou `.m4a`), uma por frase. Sem `--vozes`, sai uma prévia muda.

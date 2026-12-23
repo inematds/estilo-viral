@@ -2,7 +2,7 @@
 import argparse
 import sys
 
-from . import comparar, gancho, juri, montar, plano, quadros, regras
+from . import comparar, gancho, juri, montar, plano, pronto, quadros, regras
 from .medir import MEDIDAS, medir
 
 
@@ -16,6 +16,7 @@ def main(argv=None):
             x.add_argument(a)
         return x
 
+    c("pronto", "confere Python, FFmpeg e se a sua IA responde (faça antes de tudo)")
     c("medidas", "lista as medidas que as regras podem usar")
     c("medir", "mede um vídeo", "video")
     c("comparar", "compara <pasta>/deram-certo com <pasta>/falharam", "pasta")
@@ -36,6 +37,8 @@ def main(argv=None):
     j.add_argument("--motores", help="quem faz clareza,ritmo,estilo; padrão: as IAs instaladas")
     a = p.parse_args(argv)
 
+    if a.cmd == "pronto":
+        return pronto.conferir()
     if a.cmd == "medidas":
         for k, (nome, _) in MEDIDAS.items():
             print(f"{k:16} {nome}")
