@@ -91,6 +91,7 @@ Códigos de salida: `0` aprobado · `1` reprobado · `2` la IA no respondió (no
 ## Kits que se complementan
 
 [Estilo em Skill](https://github.com/inematds/estilo-em-skill) (video ilustrado con un estilo fijo) ·
+[Teste dos 3 Segundos](https://github.com/inematds/teste-3-segundos) (¿un extraño entiende tu portada, página o texto?) ·
 [Editor de Reels](https://github.com/inematds/editor-de-reels) (limpiar y finalizar tu grabación) ·
 [Claude edita seu vídeo](https://github.com/inematds/claude-edita-seu-video) (edición de video grabado).
 

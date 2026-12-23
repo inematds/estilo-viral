@@ -84,6 +84,7 @@ Exit codes: `0` approved · `1` rejected · `2` the AI did not respond (does not
 ## Kits that work well together
 
 [Estilo em Skill](https://github.com/inematds/estilo-em-skill) (illustrated video in a consistent style) ·
+[Teste dos 3 Segundos](https://github.com/inematds/teste-3-segundos) (would a stranger understand your cover, page, or text?) ·
 [Editor de Reels](https://github.com/inematds/editor-de-reels) (clean up and finish your recording) ·
 [Claude edita seu vídeo](https://github.com/inematds/claude-edita-seu-video) (edit recorded video).
 

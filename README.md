@@ -88,6 +88,7 @@ Saídas: `0` aprovado · `1` reprovado · `2` a IA não respondeu (não vale com
 ## Kits que combinam
 
 [Estilo em Skill](https://github.com/inematds/estilo-em-skill) (vídeo ilustrado em um estilo fixo) ·
+[Teste dos 3 Segundos](https://github.com/inematds/teste-3-segundos) (um estranho entende a sua capa, página ou texto?) ·
 [Editor de Reels](https://github.com/inematds/editor-de-reels) (limpar e finalizar a sua gravação) ·
 [Claude edita seu vídeo](https://github.com/inematds/claude-edita-seu-video) (edição de vídeo gravado).
 
