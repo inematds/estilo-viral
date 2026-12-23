@@ -1,0 +1,158 @@
+[
+  {
+    "medida": "movimento_3s",
+    "nome": "movimento nos 3 primeiros segundos",
+    "deram_certo": 0.73,
+    "falharam": 0.43,
+    "separacao": 0.31,
+    "leitura": "não separa",
+    "faixa_certo": [
+      0.28,
+      2.6
+    ]
+  },
+  {
+    "medida": "movimento",
+    "nome": "movimento dentro da imagem (0 a 100)",
+    "deram_certo": 1.04,
+    "falharam": 0.64,
+    "separacao": 0.3,
+    "leitura": "não separa",
+    "faixa_certo": [
+      0.25,
+      1.98
+    ]
+  },
+  {
+    "medida": "brilho",
+    "nome": "brilho médio (0 a 100)",
+    "deram_certo": 25.0,
+    "falharam": 32.0,
+    "separacao": -0.29,
+    "leitura": "não separa",
+    "faixa_certo": [
+      10.4,
+      54.9
+    ]
+  },
+  {
+    "medida": "volume_lufs",
+    "nome": "volume (LUFS)",
+    "deram_certo": -14.1,
+    "falharam": -15.4,
+    "separacao": 0.27,
+    "leitura": "não separa",
+    "faixa_certo": [
+      -18.2,
+      -13.4
+    ]
+  },
+  {
+    "medida": "plano_medio_s",
+    "nome": "tempo médio de cada imagem (s)",
+    "deram_certo": 5.41,
+    "falharam": 4.17,
+    "separacao": 0.24,
+    "leitura": "não separa",
+    "faixa_certo": [
+      1.81,
+      9.03
+    ]
+  },
+  {
+    "medida": "trocas_por_min",
+    "nome": "trocas de imagem por minuto",
+    "deram_certo": 9.7,
+    "falharam": 12.9,
+    "separacao": -0.21,
+    "leitura": "não separa",
+    "faixa_certo": [
+      5.5,
+      29.4
+    ]
+  },
+  {
+    "medida": "cor",
+    "nome": "força da cor (0 a 100)",
+    "deram_certo": 9.1,
+    "falharam": 11.3,
+    "separacao": -0.18,
+    "leitura": "não separa",
+    "faixa_certo": [
+      5.2,
+      17.2
+    ]
+  },
+  {
+    "medida": "silencio_pct",
+    "nome": "quanto do vídeo é silêncio (%)",
+    "deram_certo": 1.5,
+    "falharam": 2.5,
+    "separacao": -0.18,
+    "leitura": "não separa",
+    "faixa_certo": [
+      0.0,
+      17.1
+    ]
+  },
+  {
+    "medida": "maior_parado_s",
+    "nome": "maior trecho com a tela parada (s)",
+    "deram_certo": 1.1,
+    "falharam": 0.8,
+    "separacao": 0.09,
+    "leitura": "não separa",
+    "faixa_certo": [
+      0.1,
+      4.8
+    ]
+  },
+  {
+    "medida": "duracao_s",
+    "nome": "duração (s)",
+    "deram_certo": 49.4,
+    "falharam": 48.4,
+    "separacao": 0.04,
+    "leitura": "não separa",
+    "faixa_certo": [
+      16.3,
+      102.3
+    ]
+  },
+  {
+    "medida": "contraste",
+    "nome": "contraste (0 a 100)",
+    "deram_certo": 19.1,
+    "falharam": 20.1,
+    "separacao": -0.01,
+    "leitura": "não separa",
+    "faixa_certo": [
+      11.6,
+      29.0
+    ]
+  },
+  {
+    "medida": "trocas_3s",
+    "nome": "trocas nos 3 primeiros segundos",
+    "deram_certo": 0.0,
+    "falharam": 0.0,
+    "separacao": 0.0,
+    "leitura": "não separa",
+    "faixa_certo": [
+      0,
+      2
+    ]
+  },
+  {
+    "medida": "som_comeca_s",
+    "nome": "quando o som começa (s)",
+    "deram_certo": 0.0,
+    "falharam": 0.0,
+    "separacao": 0.0,
+    "leitura": "não separa",
+    "faixa_certo": [
+      0.0,
+      0.0
+    ]
+  }
+]

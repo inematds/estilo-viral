@@ -1,0 +1,64 @@
+{
+  "cenas": [
+    {
+      "n": 1,
+      "fala": "Você copiou a edição do vídeo que bombou.",
+      "imagem": "manchete COPIOU A EDIÇÃO E NÃO FUNCIONOU? sobre dois celulares com a mesma edição: ORIGINAL bombou, SUA CÓPIA com 0 visualizações",
+      "origem": "gerar",
+      "como_fazer": "imagem de dois celulares; os quadros, os rótulos e a manchete são desenhados pelo programa",
+      "por_que": "quem está sem som entende o problema antes da fala",
+      "regra": "R1",
+      "transicao": "dissolvência curta"
+    },
+    {
+      "n": 2,
+      "fala": "E o seu não andou.",
+      "imagem": "celular sozinho com o contador em zero",
+      "origem": "gerar",
+      "como_fazer": "celular no escuro; o zero é escrito pelo programa",
+      "por_que": "o zero gigante é a dor que a pessoa já viu na própria tela",
+      "regra": "R5",
+      "transicao": "corte seco"
+    },
+    {
+      "n": 3,
+      "fala": "Nós medimos vinte vídeos nossos.",
+      "imagem": "o número 20 gigante, com vinte telinhas pequenas de apoio",
+      "origem": "código",
+      "como_fazer": "número e telinhas desenhados, dez acesas e dez apagadas",
+      "por_que": "mostra que houve teste e que os dois grupos entraram",
+      "regra": "R5",
+      "transicao": "corte seco"
+    },
+    {
+      "n": 4,
+      "fala": "Os que bombaram nem cortavam mais rápido.",
+      "imagem": "9,7 gigante, depois 12,9 gigante, depois QUEM BOMBOU NÃO CORTOU MAIS com os cortes marcados em duas linhas",
+      "origem": "código",
+      "como_fazer": "um número por vez, cada um com o seu grupo escrito, e a conclusão no fim",
+      "por_que": "o menor número ser de quem bombou contraria o que todo mundo acha",
+      "regra": "R5",
+      "transicao": "corte seco"
+    },
+    {
+      "n": 5,
+      "fala": "Porém, uma coisa dá para copiar: o motivo de cada imagem.",
+      "imagem": "PORÉM com a lupa sobre a manchete; depois o número gigante e o motivo dele, uma tela difícil ao lado de uma fácil",
+      "origem": "gerar",
+      "como_fazer": "lupa e tira de filme; a tela de exemplo é desenhada pelo programa",
+      "por_que": "a comparação entre a tela difícil e a fácil mostra o motivo sem precisar explicar",
+      "regra": "R4",
+      "transicao": "dissolvência curta"
+    },
+    {
+      "n": 6,
+      "fala": "Você copiava a edição ou o motivo?",
+      "imagem": "dois cartões grandes, A EDIÇÃO? e O MOTIVO?",
+      "origem": "código",
+      "como_fazer": "os dois cartões entram um depois do outro, no tempo da fala",
+      "por_que": "dá para responder com uma palavra no comentário",
+      "regra": "R8",
+      "transicao": "fim"
+    }
+  ]
+}

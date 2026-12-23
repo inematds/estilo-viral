@@ -1,0 +1,73 @@
+{
+  "rodada": 1,
+  "video": "v1.mp4",
+  "aprovado": false,
+  "votos": {
+    "clareza": {
+      "motor": "codex",
+      "aprova": false,
+      "nota": 7,
+      "defeitos": [
+        {
+          "tempo_s": 10.65,
+          "defeito": "“Copie o porquê” é abstrato. Sem som, não entendo o que devo copiar para melhorar meu vídeo.",
+          "conserto": "Mostrar um exemplo concreto, como “Copie a curiosidade que o vídeo desperta”, com uma imagem que ilustre isso."
+        },
+        {
+          "tempo_s": 0.1,
+          "defeito": "Os dois celulares com telas vazias ficam quase iguais por 2,5 segundos. Não mostram a edição que foi copiada.",
+          "conserto": "Mostrar a mesma sequência de cortes nas duas telas, com resultados diferentes de visualizações."
+        },
+        {
+          "tempo_s": 7.35,
+          "defeito": "Os rótulos do gráfico e a explicação da mediana ficam pequenos no celular. É difícil entender a comparação rapidamente.",
+          "conserto": "Ampliar os rótulos e destacar a conclusão “Quem bombou fez menos cortes” acima das barras."
+        }
+      ]
+    },
+    "ritmo": {
+      "motor": "claude",
+      "aprova": true,
+      "nota": 7,
+      "defeitos": [
+        {
+          "tempo_s": 7.35,
+          "defeito": "O gráfico é a tela mais densa do vídeo: título, dois rótulos, dois números, nota de rodapé e legenda disputam a leitura em poucos segundos. O dado principal (9,7 contra 12,9) pode passar sem ser entendido.",
+          "conserto": "Segurar essa tela cerca de 0,5 s a mais, entrar com uma barra de cada vez junto com a fala e tirar a nota 'mediana de 10 × 10 Shorts' ou deixá-la para o fim."
+        },
+        {
+          "tempo_s": 1.45,
+          "defeito": "De 0,1 a 2,5 s a composição é praticamente a mesma: manchete inteira já na tela e celulares com um zoom muito leve. Só a legenda muda, e o gancho perde força depois que a manchete é lida.",
+          "conserto": "Manter o plano, mas criar um evento visual perto de 1,2 s: o celular ciano mostra o vídeo bombando e o outro apaga, ou 'E NÃO FUNCIONOU?' entra com impacto nesse momento."
+        },
+        {
+          "tempo_s": 5.25,
+          "defeito": "Os ícones da última fileira ainda estão entrando enquanto o texto '10 BOMBARAM · 10 NÃO' e a legenda já pedem leitura, colados um no outro. O olho não sabe o que seguir.",
+          "conserto": "Terminar a entrada dos 20 ícones até cerca de 4,9 s e só então mostrar '10 BOMBARAM · 10 NÃO', com pelo menos 1 s de tela estável para ler."
+        }
+      ]
+    },
+    "estilo": {
+      "motor": "codex",
+      "aprova": false,
+      "nota": 7,
+      "defeitos": [
+        {
+          "tempo_s": 7.35,
+          "defeito": "Os números 9,7 e 12,9 disputam atenção com barras, rótulos e legenda. A prova principal exige mais de um segundo de leitura.",
+          "conserto": "Mostrar primeiro 9,7 gigante e depois 12,9 gigante, cada um com seu grupo identificado."
+        },
+        {
+          "tempo_s": 13.45,
+          "defeito": "A pergunta final exige lembrar e identificar um vídeo, dificultando uma resposta de uma palavra.",
+          "conserto": "Trocar por “O que você copiaria: edição ou ideia?”."
+        },
+        {
+          "tempo_s": 1.45,
+          "defeito": "A abertura parece praticamente congelada nos primeiros quadros, embora a manchete tenha tempo suficiente de leitura.",
+          "conserto": "Aplicar aproximação contínua e perceptível nos celulares desde o primeiro quadro, mantendo a manchete fixa."
+        }
+      ]
+    }
+  }
+}

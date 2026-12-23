@@ -1,0 +1,73 @@
+{
+  "rodada": 3,
+  "video": "v3.mp4",
+  "aprovado": false,
+  "votos": {
+    "clareza": {
+      "motor": "codex",
+      "aprova": false,
+      "nota": 6,
+      "defeitos": [
+        {
+          "tempo_s": 12.4,
+          "defeito": "Não fica claro por que a edição funcionou. O número 9,7 reaparece, mas não explica a leitura em um segundo.",
+          "conserto": "Mostrar lado a lado uma tela confusa e outra fácil de ler, com a mesma informação."
+        },
+        {
+          "tempo_s": 7.25,
+          "defeito": "9,7 cortes por minuto é um número solto. Sem comparação, não dá para entender a conclusão seguinte.",
+          "conserto": "Mostrar também a média dos vídeos que não bombaram."
+        },
+        {
+          "tempo_s": 15.6,
+          "defeito": "O botão amarelo parece clicável e não ajuda a entender a pergunta final.",
+          "conserto": "Trocar o botão por uma comparação visual entre copiar o corte e facilitar a leitura."
+        }
+      ]
+    },
+    "ritmo": {
+      "motor": "claude",
+      "aprova": true,
+      "nota": 7,
+      "defeitos": [
+        {
+          "tempo_s": 7.25,
+          "defeito": "Três cartelas seguidas só de texto em fundo escuro (20, 9,7 e MAIS), com composição parecida. As trocas acontecem, mas parecem a mesma tela, e o miolo arrasta.",
+          "conserto": "Trocar a cartela do 9,7 ou a do MAIS por uma imagem em movimento, como uma linha do tempo com os cortes batendo, para a troca ser sentida."
+        },
+        {
+          "tempo_s": 2.5,
+          "defeito": "A manchete e os dois celulares seguem na mesma composição desde o segundo 0.1. Depois que o 1.006 contra 0 aparece, já visível em 1.0, só mudam a cor das telas e um zoom leve, e o gancho perde força.",
+          "conserto": "Segurar o placar para perto de 1.8 s ou dar um punch-in no 0 por volta de 2.2 s, para haver uma novidade antes da primeira troca."
+        },
+        {
+          "tempo_s": 12.4,
+          "defeito": "A cartela do motivo pede para ler o título de três linhas, o cartão 9,7 com mais três textos e a legenda ao mesmo tempo. É muita leitura para um plano curto, e o cartão repete um número já visto.",
+          "conserto": "Entrar primeiro só com o título e trazer o cartão cerca de 0.7 s depois, só com o 9,7, sem as linhas pequenas."
+        }
+      ]
+    },
+    "estilo": {
+      "motor": "codex",
+      "aprova": false,
+      "nota": 6,
+      "defeitos": [
+        {
+          "tempo_s": 7.25,
+          "defeito": "Os 9,7 cortes por minuto aparecem sem referência. Não dá para entender por que isso prova que os vídeos que bombaram não cortavam mais rápido.",
+          "conserto": "Mostrar também a média dos vídeos que não bombaram, em uma tela própria, antes da conclusão."
+        },
+        {
+          "tempo_s": 1.0,
+          "defeito": "Os números 1.006 e 0 dividem espaço com os celulares, a manchete e a legenda. A prova fica pequena demais para ser lida em um segundo.",
+          "conserto": "Preservar a manchete nos primeiros dois segundos e depois destacar cada resultado em tela inteira, identificando original e cópia."
+        },
+        {
+          "tempo_s": 10.15,
+          "defeito": "O «PORÉM...» chega depois da conclusão que já contrariou a expectativa. A lupa com uma montanha não ajuda a entender a descoberta.",
+          "conserto": "Antecipar o «porém» para antes da revelação dos dados e mostrar a lupa examinando a manchete de um vídeo que bombou."
+        }
+      ]
+    }
+  }
+}

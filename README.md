@@ -1,0 +1,90 @@
+# Estilo Viral: copie o porquê, não a aparência
+
+[![Estilo Viral](guia/assets/banner.jpg)](https://inematds.github.io/estilo-viral/guia/)
+
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
+
+📖 Guia de uso: **https://inematds.github.io/estilo-viral/guia/** · 🛠️ [Construir do zero (PLAYBOOK)](PLAYBOOK.md)
+
+## O que é
+
+Você copiou os cortes, as letras e as cores de um vídeo que bombou, e o seu não andou. O Estilo Viral é um kit gratuito
+para quem faz vídeo curto e usa o Codex ou o Claude Code (IAs que trabalham dentro do seu computador). Ele compara vídeos
+que deram certo com vídeos que falharam, faz a IA escrever por que cada imagem está ali, guarda o estilo em até 10 regras e
+monta o plano do seu vídeo, com uma imagem por frase. Antes de publicar, um leitor que não conhece o projeto vê só os 3
+primeiros segundos, e três revisores olham o vídeo inteiro. Precisa de Python, FFmpeg e da assinatura de uma das duas IAs.
+
+## Comece pedindo à IA
+
+```
+Leia o repositório https://github.com/inematds/estilo-viral (o README e a skill em skill/estilo-viral/SKILL.md).
+Me explique em linguagem simples o que ele faz e o que ele não promete. Não instale nem mude nada antes do meu sim.
+Com o meu sim: baixe o kit, rode os testes, crie as pastas deram-certo e falharam e me guie passo a passo.
+Copie o motivo e a estrutura, nunca a cena, a marca ou o rosto de outra pessoa. Não publique nada sem me perguntar.
+```
+
+## O que não prometemos
+
+- Que o vídeo vai viralizar. Assunto, título, dia e sorte pesam muito.
+- Baixar vídeo de outra pessoa. Você entrega arquivos que pode usar, e eles ficam fora do repositório (`trabalho/`).
+- Filmar ou gerar cenas. O plano diz o que falta. Geradores de vídeo pagos **não foram testados** neste kit.
+
+---
+
+## Instalação técnica
+
+**Precisa:** Python 3.10+, FFmpeg (com `ffprobe`) e o `codex` ou o `claude` já com login da assinatura. O `kit/` usa só a biblioteca
+padrão. O exemplo (`exemplo/montar.py`) usa também o Pillow. Testado em Linux, com Python 3.12, em 23/12/2026.
+
+```bash
+git clone https://github.com/inematds/estilo-viral && cd estilo-viral
+python3 -m unittest        # testes com vídeo sintético; a IA é simulada e não gasta cota
+python3 -m kit --help
+```
+
+Skill no Claude Code: copie `skill/estilo-viral/` para `.claude/skills/` do projeto. No Codex: para `~/.agents/skills/`.
+Rode os comandos a partir da raiz deste repositório.
+
+## O processo, do início ao fim
+
+🧠 você · ⚙️ programa · 🤖 Codex ou Claude Code
+
+| # | passo | comando | quem |
+|---|---|---|---|
+| 1 | Comparar os dois grupos (5 ou mais vídeos em cada) | `python3 -m kit comparar <pasta com deram-certo/ e falharam/>` | 🧠⚙️ |
+| 2 | Folha de quadros e ficha; escrever e conferir os porquês | `python3 -m kit ficha video.mp4 trabalho/ficha` → `python3 -m kit porques <ficha>.json` | ⚙️🤖 |
+| 3 | Escrever até 10 regras e aprovar | `python3 -m kit regras regras.json` | 🤖🧠 |
+| 4 | Roteiro vira plano, uma imagem por frase | `python3 -m kit plano roteiro.txt plano.json` → `python3 -m kit conferir-plano plano.json --regras regras.json` | 🤖🧠 |
+| 5 | Teste dos 3 primeiros segundos | `python3 -m kit gancho abertura.mp4 trabalho/gancho --assunto "o que o vídeo quer dizer"` | 🤖 |
+| 6 | Montar, medir contra as regras e passar pelos três revisores | `python3 -m kit testar regras.json video.mp4` → `python3 -m kit juri video.mp4 regras.json trabalho/juri` | 🤖⚙️ |
+| 7 | Assistir e comentar; o comentário reescreve a regra | `python3 -m kit nota regras.json R3 "<comentário>" "<regra nova>"` | 🧠⚙️ |
+
+Saídas: `0` aprovado · `1` reprovado · `2` a IA não respondeu (não vale como aprovação) · `3` chegou ao teto de 4 rodadas.
+
+- **Só tem uma das IAs?** `--leitor claude` no `gancho` e `--motores claude,claude,claude` no `juri` (ordem: clareza, ritmo, estilo).
+- **Trocar o modelo:** `ESTILO_CODEX_MODELO` e `ESTILO_CLAUDE_MODELO`. Sem elas, vale o padrão do programa.
+- **Assinatura, não API:** o kit tira as chaves de API do ambiente antes de chamar o `codex` e o `claude`.
+- `python3 -m kit medidas` lista as 13 medidas que uma regra pode usar.
+
+## O exemplo (medido em 23/12/2026)
+
+- **Amostra:** 42 Shorts do canal INEMA FTD com 4 dias ou mais no ar; os 10 mais vistos (59 a 1.006 visualizações) contra os 10
+  menos vistos (0 a 8). **Nenhuma das 13 medidas separou os grupos** ([tabela](exemplo/comparacao.md)). Trocas de imagem por
+  minuto: 9,7 nos mais vistos e 12,9 nos menos vistos. É pouca amostra e um canal só: serve para mostrar o método.
+- **Estilo:** o do Short mais visto da amostra, em [11 quadros com porquê](exemplo/porques.json) e [8 regras](exemplo/regras.json).
+- **Vídeo novo no estilo:** [roteiro](exemplo/roteiro.txt), [plano](exemplo/plano.json) e [resultado](guia/assets/exemplo.mp4),
+  montado em código por `exemplo/montar.py`, com imagens do Codex e voz local.
+- **3 primeiros segundos:** o Codex e o Claude, em conversas novas, entenderam do que se trata nas quatro versões.
+- **Três revisores:** foram as 4 rodadas do teto, **sem unanimidade**. O de ritmo (Claude) disse sim em todas; o de clareza e o de
+  estilo (Codex) disseram não em todas, com notas entre 6 e 7,5. As críticas melhoraram o vídeo (celulares vazios, número demais na
+  tela, exemplo abstrato), mas no fim uma contradisse a outra: a rodada 2 pediu um número por vez e a 4 pediu os dois juntos.
+  Por isso o teto existe: dali em diante quem decide é uma pessoa. A versão publicada é a da 4ª rodada ([votos](exemplo/revisao/))
+- **Para refazer o vídeo:** `python3 exemplo/montar.py exemplo/imagens exemplo/voz trabalho/exemplo.mp4`
+
+## Kits que combinam
+
+[Estilo em Skill](https://github.com/inematds/estilo-em-skill) (vídeo ilustrado em um estilo fixo) ·
+[Editor de Reels](https://github.com/inematds/editor-de-reels) (limpar e finalizar a sua gravação) ·
+[Claude edita seu vídeo](https://github.com/inematds/claude-edita-seu-video) (edição de vídeo gravado).
+
+Grátis no [INEMA.CLUB](https://inema.club). Licença MIT.

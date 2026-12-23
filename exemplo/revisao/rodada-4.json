@@ -1,0 +1,73 @@
+{
+  "rodada": 4,
+  "video": "v4.mp4",
+  "aprovado": false,
+  "votos": {
+    "clareza": {
+      "motor": "codex",
+      "aprova": false,
+      "nota": 7,
+      "defeitos": [
+        {
+          "tempo_s": 10.77,
+          "defeito": "O 9,7 reaparece como exemplo de número gigante e parece que a dica é copiar essa quantidade de cortes. A mensagem principal fica ambígua.",
+          "conserto": "Mostrar o mesmo dado pequeno e depois gigante, com a frase 'COPIE A CLAREZA'."
+        },
+        {
+          "tempo_s": 6.6,
+          "defeito": "Os números 9,7 e 12,9 aparecem separados e passam rápido demais para comparar sem som.",
+          "conserto": "Colocar os dois números juntos, identificando quem bombou e quem não bombou, por pelo menos dois segundos."
+        },
+        {
+          "tempo_s": 1.6,
+          "defeito": "As informações dentro dos celulares e as legendas inferiores ficam pequenas. O título ocupa quase metade da tela e compete com a comparação.",
+          "conserto": "Encolher o título após o primeiro segundo, ampliar os celulares e aumentar as legendas."
+        }
+      ]
+    },
+    "ritmo": {
+      "motor": "claude",
+      "aprova": true,
+      "nota": 7,
+      "defeitos": [
+        {
+          "tempo_s": 8.0,
+          "defeito": "O 12,9 (quem não bombou) aparece em um só quadro da folha e fica no máximo cerca de 1,4 s. É a metade da comparação que sustenta o vídeo e sai logo para o 'QUEM BOMBOU NÃO CORTOU MAIS', com pouco tempo para comparar com o 9,7.",
+          "conserto": "Segurar o 12,9 por cerca de 1,8 s, tirando tempo do cartão '20 vídeos nossos', ou manter o 9,7 pequeno no topo enquanto o 12,9 entra."
+        },
+        {
+          "tempo_s": 5.3,
+          "defeito": "O cartão '20 VÍDEOS NOSSOS' quase não muda de 4,6 a 5,95 s: mesmo número, mesmo texto e mesma grade nos três quadros. É lido em meio segundo e o resto arrasta, logo depois do gancho.",
+          "conserto": "Encurtar o cartão em cerca de 0,4 s ou acender os quadradinhos um a um até o fim da fala, para a tela ter progressão."
+        },
+        {
+          "tempo_s": 12.25,
+          "defeito": "'O MOTIVO: VOCÊ LÊ EM 1 SEGUNDO' entra com a metade de baixo vazia, e os cartões DIFÍCIL/FÁCIL só aparecem no quadro de 13,1 s. O ritmo cai bem na hora da explicação.",
+          "conserto": "Entrar com o cartão DIFÍCIL até 0,3 s depois do título e o FÁCIL cerca de 0,4 s depois dele."
+        }
+      ]
+    },
+    "estilo": {
+      "motor": "codex",
+      "aprova": false,
+      "nota": 7,
+      "defeitos": [
+        {
+          "tempo_s": 12.25,
+          "defeito": "A promessa de leitura em 1 segundo aparece em uma manchete com três linhas e depois divide a atenção com dois quadros comparativos. A própria demonstração exige esforço de leitura.",
+          "conserto": "Mostrar primeiro um 1 gigante com a palavra SEGUNDO e depois apresentar a comparação visual."
+        },
+        {
+          "tempo_s": 8.75,
+          "defeito": "A conclusão 'QUEM BOMBOU NÃO CORTOU MAIS' fica ambígua e a palavra MAIS gigante pode transmitir o contrário do resultado.",
+          "conserto": "Escrever 'QUEM BOMBOU CORTOU MENOS', destacando MENOS em amarelo."
+        },
+        {
+          "tempo_s": 4.6,
+          "defeito": "O número 20 aparece acompanhado de uma grade com apenas dez blocos amarelos, sugerindo que só metade dos vídeos foi contabilizada.",
+          "conserto": "Preencher os vinte blocos progressivamente ou eliminar a grade e deixar o 20 dominar a tela."
+        }
+      ]
+    }
+  }
+}

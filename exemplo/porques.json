@@ -1,0 +1,82 @@
+{
+  "video": "T7xCzGxF1c4 (Short nosso, o mais visto da amostra)",
+  "itens": [
+    {
+      "tempo_s": 0.1,
+      "parte": "gancho",
+      "o_que_vejo": "manchete enorme em quatro linhas, robô embaixo e rosto de quem fala",
+      "por_que_esta_ali": "quem está sem som lê quem prometeu, o quê e quando antes de decidir sair",
+      "o_que_perde_sem": "sem ela a pessoa vê só alguém falando e não sabe o assunto"
+    },
+    {
+      "tempo_s": 1.0,
+      "parte": "gancho",
+      "o_que_vejo": "a mesma tela, só a legenda e o rosto mudam",
+      "por_que_esta_ali": "a manchete precisa de tempo para ser lida inteira, então nada compete com ela",
+      "o_que_perde_sem": "trocar aqui cortaria a leitura no meio da frase"
+    },
+    {
+      "tempo_s": 2.1,
+      "parte": "legenda",
+      "o_que_vejo": "três palavras por vez, a falada fica amarela",
+      "por_que_esta_ali": "o olho segue a palavra que está sendo dita e não precisa ler a frase toda",
+      "o_que_perde_sem": "quem assiste sem som perderia a fala"
+    },
+    {
+      "tempo_s": 2.5,
+      "parte": "gancho",
+      "o_que_vejo": "ainda a manchete, agora com a promessa dita em voz alta",
+      "por_que_esta_ali": "ouvir e ler a mesma promessa fixa o assunto antes da primeira troca",
+      "o_que_perde_sem": "a troca viria antes de a pessoa saber do que se trata"
+    },
+    {
+      "tempo_s": 6.05,
+      "parte": "gráfico",
+      "o_que_vejo": "número 80% gigante sobre o robô segurando um pacote",
+      "por_que_esta_ali": "um número grande vira prova rápida e diz que existe dado por trás da promessa",
+      "o_que_perde_sem": "a promessa ficaria só na conversa de quem fala"
+    },
+    {
+      "tempo_s": 9.15,
+      "parte": "transição",
+      "o_que_vejo": "tela quase vazia com as palavras mas tem um porém",
+      "por_que_esta_ali": "quebra a expectativa e cria uma pergunta que só o resto do vídeo responde",
+      "o_que_perde_sem": "o vídeo viraria propaganda e daria para sair no meio"
+    },
+    {
+      "tempo_s": 10.55,
+      "parte": "imagem de apoio",
+      "o_que_vejo": "robô e pessoas montando frutas de brinquedo na mesa",
+      "por_que_esta_ali": "mostra o tamanho real da habilidade, que é menor que a promessa feita",
+      "o_que_perde_sem": "a ressalva dita na fala pareceria só opinião"
+    },
+    {
+      "tempo_s": 11.1,
+      "parte": "imagem de apoio",
+      "o_que_vejo": "detalhe da mão do robô e a etiqueta robô útil",
+      "por_que_esta_ali": "chegar perto da mão leva o olho para a dúvida que a etiqueta escreve",
+      "o_que_perde_sem": "a dúvida não teria uma imagem própria"
+    },
+    {
+      "tempo_s": 12.7,
+      "parte": "gráfico",
+      "o_que_vejo": "robô guardando pratos e a data só no fim de 2027",
+      "por_que_esta_ali": "a data corrige a promessa do começo e paga a curiosidade aberta no porém",
+      "o_que_perde_sem": "a pessoa sairia sem a resposta que ficou esperando"
+    },
+    {
+      "tempo_s": 14.5,
+      "parte": "fecho",
+      "o_que_vejo": "robô na porta e a pergunta qual tarefa primeiro",
+      "por_que_esta_ali": "uma pergunta fácil sobre a própria casa convida a responder nos comentários",
+      "o_que_perde_sem": "o vídeo acabaria sem dar nada para a pessoa fazer"
+    },
+    {
+      "tempo_s": 15.65,
+      "parte": "som",
+      "o_que_vejo": "a voz termina na pergunta e a imagem volta ao pacote",
+      "por_que_esta_ali": "terminar na pergunta, sem despedida, deixa o vídeo recomeçar sem buraco",
+      "o_que_perde_sem": "uma despedida longa avisaria a hora de sair"
+    }
+  ]
+}

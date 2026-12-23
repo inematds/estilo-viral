@@ -1,0 +1,82 @@
+{
+  "estilo": "promessa com porém",
+  "regras": [
+    {
+      "id": "R1",
+      "regra": "A primeira tela é uma manchete que diz quem e o quê, em até 9 palavras",
+      "por_que": "quem está sem som decide em segundos se o assunto é com ele",
+      "origem": "ficha 0,1 s",
+      "conferir": {
+        "olho": "lendo só a manchete, dá para dizer do que é o vídeo?"
+      }
+    },
+    {
+      "id": "R2",
+      "regra": "A manchete fica parada na tela até ser lida: nenhuma troca nos primeiros 2 segundos",
+      "por_que": "trocar antes corta a leitura no meio",
+      "origem": "ficha 1,0 s",
+      "conferir": {
+        "medida": "trocas_3s",
+        "max": 1
+      }
+    },
+    {
+      "id": "R3",
+      "regra": "Uma ideia, uma imagem: cada frase da fala ganha a sua",
+      "por_que": "imagem que não muda quando a ideia muda faz a pessoa parar de olhar",
+      "origem": "ficha 6 a 14,5 s",
+      "conferir": {
+        "medida": "plano_medio_s",
+        "min": 1.5,
+        "max": 3.5
+      }
+    },
+    {
+      "id": "R4",
+      "regra": "Na metade entra um 'porém' que contraria o começo",
+      "por_que": "abre uma pergunta que só o resto do vídeo responde",
+      "origem": "ficha 9,15 s",
+      "conferir": {
+        "olho": "existe um momento em que o vídeo contraria o que prometeu?"
+      }
+    },
+    {
+      "id": "R5",
+      "regra": "Todo número aparece gigante, sozinho na tela",
+      "por_que": "o número é a prova e precisa ser lido em um segundo",
+      "origem": "ficha 6,05 s",
+      "conferir": {
+        "olho": "o número é a maior coisa da tela dele?"
+      }
+    },
+    {
+      "id": "R6",
+      "regra": "A imagem nunca fica parada: aproximação lenta o tempo todo",
+      "por_que": "tela congelada parece vídeo travado",
+      "origem": "ficha, todo o vídeo",
+      "conferir": {
+        "medida": "maior_parado_s",
+        "max": 1.5
+      }
+    },
+    {
+      "id": "R7",
+      "regra": "A voz começa junto com a primeira imagem",
+      "por_que": "silêncio no começo parece erro",
+      "origem": "medida da referência",
+      "conferir": {
+        "medida": "som_comeca_s",
+        "max": 0.3
+      }
+    },
+    {
+      "id": "R8",
+      "regra": "Termina em uma pergunta que a pessoa responde em uma palavra, sem despedida",
+      "por_que": "dá algo para fazer e não avisa a hora de sair",
+      "origem": "ficha 14,5 s",
+      "conferir": {
+        "olho": "a última coisa na tela é uma pergunta sobre a vida de quem vê?"
+      }
+    }
+  ]
+}

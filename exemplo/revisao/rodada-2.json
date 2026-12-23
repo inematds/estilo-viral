@@ -1,0 +1,73 @@
+{
+  "rodada": 2,
+  "video": "v2.mp4",
+  "aprovado": false,
+  "votos": {
+    "clareza": {
+      "motor": "codex",
+      "aprova": false,
+      "nota": 6,
+      "defeitos": [
+        {
+          "tempo_s": 11.35,
+          "defeito": "“Copie o motivo” é abstrato. A lupa com a montanha não explica o que devo copiar.",
+          "conserto": "Mostrar um exemplo concreto, como “Copie a curiosidade que prende você”, com uma cena que demonstre isso."
+        },
+        {
+          "tempo_s": 7.8,
+          "defeito": "Os números são legíveis, mas a conclusão da comparação fica numa legenda pequena demais para o celular.",
+          "conserto": "Destacar em letras grandes “Quem bombou fez MENOS cortes” e manter os números como apoio."
+        },
+        {
+          "tempo_s": 0.1,
+          "defeito": "Os dois celulares com símbolos genéricos parecem iguais e não comunicam claramente a diferença entre o vídeo original e a cópia.",
+          "conserto": "Identificar os celulares como “ORIGINAL” e “CÓPIA” e mostrar visualizações contrastantes desde o início."
+        }
+      ]
+    },
+    "ritmo": {
+      "motor": "claude",
+      "aprova": true,
+      "nota": 7.5,
+      "defeitos": [
+        {
+          "tempo_s": 11.35,
+          "defeito": "O plano da lupa ('COPIE O MOTIVO') parece ser o mais longo do vídeo, cerca de 4,3 s estimados pelos tempos da folha (~9,2 a ~13,5 s). O ritmo cai justo na lição principal, e a etiqueta pequena sozinha pode não segurar a atenção.",
+          "conserto": "Dividir em dois planos de cerca de 2 s, ou dar um corte seco com aproximação na lupa perto de 11,3 s, junto com a troca da etiqueta."
+        },
+        {
+          "tempo_s": 15.25,
+          "defeito": "O final fica cerca de 3,5 s (estimados) no mesmo botão amarelo com a pergunta. É uma imagem simples, lida em 1,5 s, e o fim arrasta.",
+          "conserto": "Encurtar o plano para cerca de 2,5 s, ou fazer o botão ser apertado perto de 15,5 s e cortar logo depois da última palavra."
+        },
+        {
+          "tempo_s": 7.8,
+          "defeito": "A tela de cortes por minuto traz título, dois rótulos e dois números, mais a legenda, em cerca de 2,8 s (estimados). A comparação 9,7 x 12,9 fica apertada para ler no celular.",
+          "conserto": "Entrar com o 9,7 primeiro e o 12,9 cerca de 0,8 s depois, no tempo da fala, e segurar os dois juntos por pelo menos 1,2 s, usando o tempo tirado da lupa."
+        }
+      ]
+    },
+    "estilo": {
+      "motor": "codex",
+      "aprova": false,
+      "nota": 7,
+      "defeitos": [
+        {
+          "tempo_s": 7.8,
+          "defeito": "Os números 9,7 e 12,9 disputam a atenção. A comparação exige leitura demais para um segundo.",
+          "conserto": "Mostrar primeiro 9,7 gigante, depois 12,9 gigante, cada um com seu rótulo curto."
+        },
+        {
+          "tempo_s": 5.4,
+          "defeito": "Os números 20, 10 e 10 aparecem pequenos entre vinte ícones. A prova perde destaque.",
+          "conserto": "Apresentar cada quantidade gigante em sequência, usando os ícones apenas como apoio."
+        },
+        {
+          "tempo_s": 11.35,
+          "defeito": "A lupa sobre uma montanha não explica o motivo do sucesso. O texto sobre número gigante compete com a mensagem principal.",
+          "conserto": "Mostrar um exemplo concreto de edição e destacar visualmente o motivo que levou à escolha daquele recurso."
+        }
+      ]
+    }
+  }
+}
