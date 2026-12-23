@@ -556,22 +556,22 @@
 
 <section id="precisa"><div class="wrap">
 <p class="kicker">Before you install</p>
-<h2>What you need and what the kit doesn’t promise</h2>
+<h2>What you need and what the kit doesn't promise</h2>
 <div class="duas">
 <div class="bloco">
 <h3>You need</h3>
 <ul class="lista sim">
-<li><div><strong>Codex or Claude Code.</strong><span><a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex</a> comes from the company behind ChatGPT and uses the same account. <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a> comes from Anthropic. Both can read files and run programs on your computer under your license. Each requires a paid subscription, and you only need one.</span></div></li>
-<li><div><strong>A computer with Python and FFmpeg.</strong><span>Both programs are free. One runs the kit, and the other opens videos. The AI installs them with your permission. Tested on Linux on December 23, 2026.</span></div></li>
+<li><div><strong>Codex or Claude Code.</strong><span><a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex</a> comes from the company behind ChatGPT and uses the same account. <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a> is from Anthropic. Both can read files and run programs on your computer under your subscription. You only need a paid subscription to one of them.</span></div></li>
+<li><div><strong>A computer with a few free programs.</strong><span>Python runs the kit, and FFmpeg opens videos. The terminal version of your AI runs the tests with the same account, without opening any windows. Your AI checks what's missing and installs it with your approval. All you have to do is sign in. Tested on Linux on December 23, 2026.</span></div></li>
 <li><div><strong>Videos to study.</strong><span>Your own videos work best because you know which ones did well.</span></div></li>
 </ul>
 </div>
 <div class="bloco">
-<h3>The kit doesn’t promise to</h3>
+<h3>What the kit doesn't promise</h3>
 <ul class="lista">
-<li><div><strong>Make your video go viral.</strong><span>It helps you make your point clearly and give viewers a reason to watch.</span></div></li>
-<li><div><strong>Download other people’s videos.</strong><span>You provide the files you have permission to use.</span></div></li>
-<li><div><strong>Film or generate scenes on its own.</strong><span>The plan shows what’s missing, and the kit puts the video together using what you provide. Paid video generators were not tested with this kit.</span></div></li>
+<li><div><strong>That your video will go viral.</strong><span>It helps you make a video with a clear message and purpose.</span></div></li>
+<li><div><strong>To download other people's videos.</strong><span>You provide the files you have permission to use.</span></div></li>
+<li><div><strong>To film or generate scenes on its own.</strong><span>The plan tells you what's missing. The kit puts the video together using what you provide. Paid video generators weren't tested with this kit.</span></div></li>
 </ul>
 </div>
 </div>
@@ -579,25 +579,25 @@
 
 <section id="comecar"><div class="wrap"><div class="col">
 <p class="kicker">In practice</p>
-<h2>To get started, paste this prompt into your AI</h2>
+<h2>To get started, paste this prompt into your AI app</h2>
 <ol class="tres">
-<li><p>On your computer, download the <a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex</a> app and sign in with your ChatGPT account, or download the <a href="https://claude.com/download" target="_blank" rel="noopener">Claude</a> app and choose the Code tab. Create an empty folder, such as "my-videos", and open it in the app.</p></li>
+<li><p>On your computer, download <a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex</a> (sign in with your ChatGPT account) or <a href="https://claude.com/download" target="_blank" rel="noopener">Claude</a> (choose the Code tab). Create an empty folder called something like "my-videos" and open it in the app.</p></li>
 <li><p>Paste the prompt into the chat and send it. The AI reads the kit, explains what it plans to do, and waits for your approval.</p></li>
-<li><p>Put your videos in the two folders it creates and answer its questions.</p></li>
+<li><p>Put your videos in the two folders the AI creates and answer its questions.</p></li>
 </ol>
 <div class="pedido">
 <div class="pedido-barra">
-<p>This text is for the AI. Just copy it. You don't have to understand it.</p>
+<p>Just copy this text for the AI. You can skip reading it.</p>
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
 </div>
-<pre id="pedidoTxt">Read the https://github.com/inematds/estilo-viral repository, including the README and the skill at skill/estilo-viral/SKILL.md. Explain in plain language what the kit does and what it can't promise. Wait for my approval before installing or changing anything. Once I approve, download the kit into a folder on my computer, check that I have Python and FFmpeg, run the tests, and show me that they passed. Then create two folders called worked and failed and tell me which videos go in each one. Follow the skill step by step. Compare the videos, write down why each shot is there, show me the rules, and wait for my approval. Then ask for my script. Make a plan with one image per sentence, tell me what I need to film, and test the first 3 seconds before putting the rest together. Copy the reasoning and structure. Never copy someone else's scene, brand, or face. Ask me before publishing anything or using credits from any service.</pre>
+<pre id="pedidoTxt">Read the repository at https://github.com/inematds/estilo-viral, including the README and the skill at skill/estilo-viral/SKILL.md. Explain in plain language what the kit does and where its limits are. Get my approval before installing or changing anything. Once I approve, download the kit into a folder on my computer and run its setup check (python3 -m kit pronto). If Python, FFmpeg, or my AI's command-line tool (codex or claude) is missing, explain what's missing in one sentence. Get my approval before installing it, then tell me how to sign in with my account. When the check shows PRONTO, run the tests and continue. Then create folders named worked and failed and tell me which videos to put in each one. Follow the skill step by step. Compare the videos, write down why each shot is there, show me the rules, and wait for my approval. Then ask for my script, plan one image per sentence, tell me what I need to film, and test the first 3 seconds before putting the rest together. Reuse the reasoning behind the shots and the structure. Leave out other people's scenes, branding, and faces. Ask me before publishing anything or spending credits on any service.</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
-<div class="bloco"><h3>Want to see how it works without installing anything?</h3><p class="mut">Pick a video that held your attention. For three shots, answer these questions. What do I see? Why is it there? What would be lost without it? That's already half the method.</p></div>
-<div class="bloco"><h3>Where can I download it?</h3><p class="mut">The AI downloads the kit when you send the prompt above. There's no installer. The repository is at <a href="https://github.com/inematds/estilo-viral" target="_blank" rel="noopener">github.com/inematds/estilo-viral</a>.</p></div>
-<div class="bloco"><h3>Are you technical?</h3><p class="mut">The commands and files are in the <a href="https://github.com/inematds/estilo-viral/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build it from scratch, see the <a href="https://github.com/inematds/estilo-viral/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+<div class="bloco"><h3>Want to try the method without installing anything?</h3><p class="mut">Pick a video that held your attention. For three shots, ask yourself what you see, why it's there, and what would be lost without it. That's already half the method.</p></div>
+<div class="bloco"><h3>Where can I download it?</h3><p class="mut">Use the prompt above to have the AI download the kit for you. There's no installer. The repository is at <a href="https://github.com/inematds/estilo-viral" target="_blank" rel="noopener">github.com/inematds/estilo-viral</a>.</p></div>
+<div class="bloco"><h3>Are you technical?</h3><p class="mut">You'll find the commands and files in the <a href="https://github.com/inematds/estilo-viral/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build it from scratch, see the <a href="https://github.com/inematds/estilo-viral/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
 </div>
 </div></div></section>
 

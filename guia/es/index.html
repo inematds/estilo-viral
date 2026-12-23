@@ -561,17 +561,17 @@
 <div class="bloco">
 <h3>Necesitas</h3>
 <ul class="lista sim">
-<li><div><strong>Codex o Claude Code.</strong><span><a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex</a> es de la misma empresa que ChatGPT y usa la misma cuenta. <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a> es de Anthropic. Los dos leen archivos y ejecutan programas en tu computadora con tu licencia. Ambos requieren una suscripción de pago. Con uno basta.</span></div></li>
-<li><div><strong>Una computadora con Python y FFmpeg.</strong><span>Son dos programas gratis. Uno ejecuta el kit y el otro abre los videos. La IA los instala con tu permiso. El kit se probó en Linux el 23 de diciembre de 2026.</span></div></li>
-<li><div><strong>Videos para analizar.</strong><span>Tus propios videos son los mejores porque sabes cuáles funcionaron.</span></div></li>
+<li><div><strong>Codex o Claude Code.</strong><span><a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex</a> es de la misma empresa que ChatGPT y usa la misma cuenta. <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a> es de Anthropic. Ambos leen archivos y ejecutan programas en tu computadora con tu licencia. Los dos requieren una suscripción de pago. Con uno basta.</span></div></li>
+<li><div><strong>Una computadora con algunos programas gratuitos.</strong><span>Python ejecuta el kit y FFmpeg abre los videos. La versión de terminal de tu IA (sin ventanas) hace las pruebas con la misma cuenta. Tu IA revisa qué falta y lo instala con tu permiso. Solo tienes que iniciar sesión con tu cuenta. El kit se probó en Linux el 23 de diciembre de 2026.</span></div></li>
+<li><div><strong>Videos para estudiar.</strong><span>Los tuyos son los mejores para esto porque sabes cuáles funcionaron.</span></div></li>
 </ul>
 </div>
 <div class="bloco">
 <h3>El kit no promete</h3>
 <ul class="lista">
-<li><div><strong>Que el video se haga viral.</strong><span>Te ayuda a crear un video claro y con un propósito.</span></div></li>
-<li><div><strong>Descargar videos de otras personas.</strong><span>Proporcionas los archivos que puedes usar.</span></div></li>
-<li><div><strong>Grabar o generar escenas por su cuenta.</strong><span>El plan indica qué falta y el kit arma el video con el material que le das. Este kit no se ha probado con generadores de video de pago.</span></div></li>
+<li><div><strong>Que el video se vuelva viral.</strong><span>Te ayuda a que el video sea claro y tenga un propósito.</span></div></li>
+<li><div><strong>Descargar videos de otras personas.</strong><span>Tú aportas los archivos que puedes usar.</span></div></li>
+<li><div><strong>Grabar o generar escenas por su cuenta.</strong><span>El plan te dice qué falta y el kit arma el video con lo que le das. No se probaron generadores de video de pago con este kit.</span></div></li>
 </ul>
 </div>
 </div>
@@ -581,22 +581,22 @@
 <p class="kicker">En la práctica</p>
 <h2>Para empezar, pega esta instrucción en tu IA</h2>
 <ol class="tres">
-<li><p>En tu computadora, descarga la aplicación de <a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex</a> (inicia sesión con tu cuenta de ChatGPT) o la de <a href="https://claude.com/download" target="_blank" rel="noopener">Claude</a> (elige la pestaña «Code»). Crea una carpeta vacía, por ejemplo «mis-videos», y ábrela desde la aplicación.</p></li>
-<li><p>Pega la instrucción en la conversación y envíala. La IA lee el kit, te explica qué va a hacer y espera tu aprobación.</p></li>
+<li><p>En tu computadora, descarga la aplicación de <a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex</a> (inicia sesión con tu cuenta de ChatGPT) o de <a href="https://claude.com/download" target="_blank" rel="noopener">Claude</a> (elige la pestaña «Code»). Crea una carpeta vacía, por ejemplo «mis-videos», y ábrela en la aplicación.</p></li>
+<li><p>Pega la instrucción en el chat y envíala. La IA revisará el kit, te explicará qué va a hacer y esperará tu aprobación.</p></li>
 <li><p>Pon tus videos en las dos carpetas que cree la IA y responde sus preguntas.</p></li>
 </ol>
 <div class="pedido">
 <div class="pedido-barra">
-<p>El texto es para la IA. No hace falta que lo entiendas. Solo cópialo.</p>
+<p>El texto es para la IA. Basta con copiarlo.</p>
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
 </div>
-<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/estilo-viral (el README y la guía en skill/estilo-viral/SKILL.md). Explícame con palabras sencillas qué hace el kit y qué queda fuera de su alcance. Espera mi aprobación antes de instalar o cambiar algo. Cuando te dé el visto bueno, descarga el kit en una carpeta mía, comprueba que tengo Python y FFmpeg, ejecuta las pruebas y muéstrame que pasaron. Luego crea las carpetas funcionaron y fallaron y dime qué videos poner en cada una. Sigue la guía paso a paso. Compara los videos, explica por escrito por qué está ahí cada cuadro, muéstrame las reglas y espera mi aprobación. Después, pídeme mi guion, arma un plan con una imagen por frase, dime qué necesito grabar y prueba los primeros 3 segundos antes de montar el resto. Copia la lógica y la estructura, nunca la escena, la marca ni el rostro de otra persona. Pregúntame antes de publicar algo o gastar créditos de cualquier servicio.</pre>
+<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/estilo-viral (el README y la guía de instrucciones en skill/estilo-viral/SKILL.md). Explícame en palabras sencillas qué hace y qué resultados no garantiza. No instales ni cambies nada hasta que te dé permiso. Cuando te dé permiso, descarga el kit en una carpeta mía y ejecuta el comando que verifica si todo está listo (python3 -m kit pronto). Si falta Python, FFmpeg o el programa de terminal de mi IA (codex o claude), explícamelo en una frase, instálalo con mi permiso y dime cómo iniciar sesión con mi cuenta. Cuando aparezca el mensaje «PRONTO», ejecuta las pruebas y continúa. Luego crea las carpetas funcionaron y fallaron y dime qué videos poner en cada una. Sigue la guía paso a paso: compara los videos, explica por escrito por qué se usó cada plano, muéstrame las reglas y espera mi aprobación. Luego pídeme el guion, prepara un plan con una imagen por frase, dime qué necesito grabar y prueba los primeros 3 segundos antes de editar el resto. Toma como referencia la intención y la estructura. Nunca copies la escena, la marca ni el rostro de otra persona. Antes de publicar algo o gastar créditos de cualquier servicio, pídeme permiso.</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
-<div class="bloco"><h3>¿Solo quieres entender el método sin instalar nada?</h3><p class="mut">Elige un video que te haya enganchado. Analiza tres cuadros y pregúntate en cada uno qué ves, por qué está ahí y qué se perdería si lo quitaras. Con eso ya aplicas la mitad del método.</p></div>
-<div class="bloco"><h3>¿Dónde lo descargo?</h3><p class="mut">No hay instalador. La IA descarga el kit cuando le envías la instrucción de arriba. El repositorio está en <a href="https://github.com/inematds/estilo-viral" target="_blank" rel="noopener">github.com/inematds/estilo-viral</a>.</p></div>
+<div class="bloco"><h3>¿Solo quieres entender cómo funciona?</h3><p class="mut">Elige un video que te haya atrapado. Para tres de sus planos, responde: ¿qué veo?, ¿por qué está ahí? y ¿qué se pierde si lo quito? Con eso ya aplicas la mitad del método.</p></div>
+<div class="bloco"><h3>¿Dónde lo descargas?</h3><p class="mut">No hay instalador. La IA descarga el kit con la instrucción de arriba. El repositorio está en <a href="https://github.com/inematds/estilo-viral" target="_blank" rel="noopener">github.com/inematds/estilo-viral</a>.</p></div>
 <div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos y los archivos están en el <a href="https://github.com/inematds/estilo-viral/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Para armar el kit desde cero, consulta la <a href="https://github.com/inematds/estilo-viral/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">guía de implementación</a>.</p></div>
 </div>
 </div></div></section>

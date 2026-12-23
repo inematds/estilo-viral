@@ -25,7 +25,9 @@ def conferir():
             print(f"  -     {ia}: não instalado")
             continue
         try:
-            perguntar(ia, "Responda só: ok", limite=120)
+            r = perguntar(ia, "Responda só: ok", limite=120)
+            if r.lower().strip(" .!*`\"'") != "ok":   # aviso de login também sai sem código de erro
+                raise RuntimeError(r)
             respondem.append(ia)
             linha(True, f"{ia}: respondeu pela sua assinatura")
         except RuntimeError as e:
