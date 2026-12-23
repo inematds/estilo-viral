@@ -98,7 +98,7 @@ def pedidos(arquivo):
             if (pasta / a).is_file() and Path(a).suffix.lower() in tipos:
                 continue
             print(f"  cena {c['n']}: {a} " + (f"não serve, a cena pede {forma(c)}" if (pasta / a).is_file() else "não existe mais") + "; refiz o pedido")
-        prontos = sorted(f for f in destino.glob(f"cena-{c['n']}.*") if f.suffix.lower() in tipos)
+        prontos = sorted(f for f in destino.glob(f"cena-{c['n']}.*") if f.is_file() and f.suffix.lower() in tipos)
         if prontos:
             c["arquivo"], mudou = f"geradas/{prontos[0].name}", True
             print(f"  cena {c['n']}: usei {c['arquivo']}")

@@ -59,7 +59,7 @@ Número na tela leva a unidade ao lado. Dois momentos com a mesma função são 
 **PARE: mostre o plano, as tomadas e o que custa crédito.**
 **Cenas a gerar, depois do sim:** `python3 -m kit pedidos plano.json` escreve `pedidos.md`, um pedido por cena, que serve em qualquer gerador. Use o que a pessoa já tem
 (a sua própria ferramenta de imagem, se houver; senão, ela cola o pedido onde preferir). Não indique marca nem assine nada por ela.
-Guarde cada arquivo em `geradas/` com o nome indicado e rode de novo, até `APROVADO` (antes disso a saída é 1, que aqui só quer dizer "ainda falta gerar"): o kit põe os arquivos no plano. Olhe cada imagem antes de montar.
+Guarde cada arquivo em `geradas/` com o nome indicado e rode de novo, até `APROVADO` (antes disso a saída é 1: "ainda falta gerar", ou um campo do plano para corrigir, que ele aponta): o kit põe os arquivos no plano. Olhe cada imagem antes de montar.
 
 ## 5. Testar os 3 primeiros segundos
 Comece por **uma imagem parada** da abertura: `python3 -m kit gancho abertura.png <pasta> --assunto "…"`. Mudar a ideia ali custa quase nada.
