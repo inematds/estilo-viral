@@ -27,7 +27,7 @@ roteiro.txt ───────────────► plan (1 visual per 
 | Pillow, just for the example | `python3 -c "import PIL"` |
 
 The kit is free and uses no API. The 3-second test makes 2 AI calls, and each review round makes 3, all within your
-subscription limits. Tested on Linux on 23/12/2026.
+subscription limits. Tested on Linux on December 23, 2026.
 
 The kit’s outputs are in Portuguese. Ask your AI assistant to translate them for you.
 
@@ -94,7 +94,7 @@ Run python3 -m kit regras until it returns APROVADO (APPROVED), then wait for my
 Each rule follows this format.
 ```json
 {"id": "R3", "regra": "One idea, one visual", "por_que": "viewers stop watching when the idea changes but the visual stays the same",
- "origem": "worksheet, 6 to 14,5 s", "conferir": {"medida": "plano_medio_s", "min": 1.5, "max": 3.5}}
+ "origem": "worksheet, 6 to 14.5 s", "conferir": {"medida": "plano_medio_s", "min": 1.5, "max": 3.5}}
 ```
 `python3 -m kit regras trabalho/regras.json` should return `APROVADO` (APPROVED). The reference video must also pass its own rules.
 `python3 -m kit testar trabalho/regras.json trabalho/refs/deram-certo/<video>.mp4`.
@@ -106,8 +106,8 @@ python3 -m kit plano trabalho/roteiro.txt trabalho/plano.json
 ```
 Prompt
 ```
-Fill in trabalho/plano.json following trabalho/regras.json. Use a different visual for each sentence. Specify its source (record,
-generate, create with code, or use an existing asset), how to make it, why it’s there, which rule it follows, and the transition.
+Fill in trabalho/plano.json following trabalho/regras.json. Use a different visual for each sentence. Set origem to one of these exact values:
+gravar (record), gerar (generate), código (create with code), or pronto (use an existing file). Add how to make it, why it’s there, which rule it follows, and the transition.
 If the source is “gravar” (record), say where to stand, where to look, and how many seconds to record.
 Flag anything that would use service credits. Wait for my approval before generating anything.
 ```
@@ -118,8 +118,9 @@ Create `trabalho/abertura.json` with just the first scene from the plan. Set `ar
 and `texto` to the headline.
 ```bash
 python3 -m kit montar trabalho/abertura.json trabalho/abertura.mp4
-python3 -m kit gancho trabalho/abertura.mp4 trabalho/gancho --assunto "o que o vídeo quer dizer, em uma frase"
+python3 -m kit gancho trabalho/abertura.mp4 trabalho/gancho --assunto "This dress has a hidden pocket"
 ```
+`--assunto` is your video's main point in one sentence; replace the example with yours.
 Look for `APROVADO: entendeu do que se trata` (APPROVED: the viewer understood what the video is about). The viewer sees the opening without being told the subject. The judge gets the subject afterward. If you don’t have an AI available, run the same command without `--assunto` to prepare the image and question for a new chat.
 
 ### Step 7: assemble and review 🧠🤖⚙️
@@ -133,7 +134,7 @@ Look for `APROVADO pelos três` (APPROVED by all three). If the video fails, the
 
 ### Step 8: add your feedback 🧠⚙️
 ```bash
-python3 -m kit nota trabalho/regras.json R3 "a tela do gráfico passou rápido" "Uma ideia, uma imagem; tela com número fica 2 s ou mais"
+python3 -m kit nota trabalho/regras.json R3 "the chart screen went by too fast" "One idea, one visual; a screen with a number stays 2 s or more"
 ```
 Check that the response reports the same number of rules. The previous and updated versions are saved in `historico` in the same file.
 

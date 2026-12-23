@@ -101,8 +101,8 @@ python3 -m kit plano trabalho/roteiro.txt trabalho/plano.json
 ```
 Prompt
 ```
-Completa trabalho/plano.json siguiendo trabalho/regras.json. Para cada frase, usa una imagen distinta e indica su origen (grabada,
-generada, hecha con código o ya disponible), cómo prepararla, por qué va ahí, qué regla cumple y qué transición lleva.
+Completa trabalho/plano.json siguiendo trabalho/regras.json. Para cada frase, usa una imagen distinta y pon en origem uno de estos valores exactos:
+gravar (grabar), gerar (generar), código (crear con código) o pronto (archivo disponible). Indica cómo prepararla, por qué va ahí, qué regla cumple y qué transición lleva.
 Si hay que grabarla, indica dónde colocarse, hacia dónde mirar y cuántos segundos debe durar.
 Indica qué consumiría créditos de algún servicio. Espera mi confirmación antes de generar cualquier material.
 ```
@@ -112,8 +112,9 @@ Ejecuta `python3 -m kit conferir-plano trabalho/plano.json --regras trabalho/reg
 Crea `trabalho/abertura.json` con la primera escena del plan. En esa escena, `arquivo` es tu foto o video (con la ruta relativa a `trabalho/`) y `texto` es el titular.
 ```bash
 python3 -m kit montar trabalho/abertura.json trabalho/abertura.mp4
-python3 -m kit gancho trabalho/abertura.mp4 trabalho/gancho --assunto "o que o vídeo quer dizer, em uma frase"
+python3 -m kit gancho trabalho/abertura.mp4 trabalho/gancho --assunto "Este vestido tiene un bolsillo oculto"
 ```
+`--assunto` es lo que tu video quiere decir, en una frase; cambia el ejemplo por el tuyo.
 Debe aparecer `APROVADO: entendeu do que se trata` (APROBADO, entendió de qué se trata). El tema se le da únicamente al juez, después de que el lector responda. Si no tienes una IA disponible, el mismo comando sin `--assunto` prepara la imagen y la pregunta para que las pegues en una conversación nueva.
 
 ### Paso 7: montar y revisar 🧠🤖⚙️
@@ -127,7 +128,7 @@ Debe aparecer `APROVADO pelos três` (APROBADO por los tres). Si el video no pas
 
 ### Paso 8: tu comentario 🧠⚙️
 ```bash
-python3 -m kit nota trabalho/regras.json R3 "a tela do gráfico passou rápido" "Uma ideia, uma imagem; tela com número fica 2 s ou mais"
+python3 -m kit nota trabalho/regras.json R3 "la pantalla del gráfico pasó muy rápido" "Una idea, una imagen; una pantalla con número dura 2 s o más"
 ```
 Comprueba que la respuesta indique que la cantidad de reglas sigue siendo la misma. La versión anterior y la nueva quedan en `historico`, en el mismo archivo.
 

@@ -53,13 +53,15 @@ Ejecuta los comandos desde la raíz de este repositorio. Las salidas del kit est
 
 | # | paso | comando | quién |
 |---|---|---|---|
-| 1 | Comparar los dos grupos (5 o más videos en cada uno) | `python3 -m kit comparar <pasta com deram-certo/ e falharam/>` | 🧠⚙️ |
+| 1 | Comparar los dos grupos (5 o más videos en cada uno) | `python3 -m kit comparar <carpeta con deram-certo/ y falharam/>` | 🧠⚙️ |
 | 2 | Generar la hoja de fotogramas y la ficha, y escribir y verificar los porqués | `python3 -m kit ficha video.mp4 trabalho/ficha` → `python3 -m kit porques <ficha>.json` | ⚙️🤖 |
 | 3 | Escribir hasta 10 reglas y aprobarlas | `python3 -m kit regras regras.json` | 🤖🧠 |
 | 4 | Convertir el guion en un plan, con una imagen por frase | `python3 -m kit plano roteiro.txt plano.json` → `python3 -m kit conferir-plano plano.json --regras regras.json` | 🤖🧠 |
-| 5 | Probar los 3 primeros segundos | `python3 -m kit gancho abertura.mp4 trabalho/gancho --assunto "o que o vídeo quer dizer"` | 🤖 |
-| 6 | Armar el video con tus fotos, videos y voz, comprobar si cumple las reglas y pasarlo por los tres revisores | `python3 -m kit montar plano.json video.mp4 --vozes <pasta>` → `python3 -m kit testar regras.json video.mp4` → `python3 -m kit juri video.mp4 regras.json trabalho/juri` | 🤖⚙️ |
-| 7 | Ver el video y comentar. El comentario se usa para reescribir la regla | `python3 -m kit nota regras.json R3 "<comentário>" "<regra nova>"` | 🧠⚙️ |
+| 5 | Probar los 3 primeros segundos | `python3 -m kit gancho abertura.mp4 trabalho/gancho --assunto "Este vestido tiene un bolsillo oculto"` | 🤖 |
+| 6 | Armar el video con tus fotos, videos y voz, comprobar si cumple las reglas y pasarlo por los tres revisores | `python3 -m kit montar plano.json video.mp4 --vozes <carpeta de voces>` → `python3 -m kit testar regras.json video.mp4` → `python3 -m kit juri video.mp4 regras.json trabalho/juri` | 🤖⚙️ |
+| 7 | Ver el video y comentar. El comentario se usa para reescribir la regla | `python3 -m kit nota regras.json R3 "<tu comentario>" "<regla nueva>"` | 🧠⚙️ |
+
+`--assunto` es lo que tu video quiere decir, en una frase; cambia el ejemplo por el tuyo.
 
 Códigos de salida: `0` aprobado · `1` reprobado · `2` la IA no respondió (no cuenta como aprobación) · `3` se alcanzó el límite de 4 rondas.
 
