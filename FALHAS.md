@@ -2,6 +2,8 @@
 
 | data | o que quebrou | menor correção | tipo |
 |---|---|---|---|
+| 2026-12-23 | Duas chaves iguais no JSON do revisor: a segunda apagava o "falha" da primeira | `object_pairs_hook` recusa chave repetida; teste próprio | infra |
+| 2026-12-23 | Abertura de 2,96 s passava como 3 s, e a folha podia sair com 3 de 4 quadros | duração pela faixa de imagem, sem arredondar; os 4 quadros são obrigatórios | infra |
 | 2026-12-23 | Voto sem resposta sobre "já conhecia", sem conferir regra nenhuma, ou juiz com JSON vazio, valia como decisão | falta de resposta = voto inválido (saída 2); testes próprios | prompt |
 | 2026-12-23 | `nota` gravava regra que o próprio conferidor reprova, e regra de olho sem conferência | valida antes de gravar; regra de olho exige `--barra` | infra |
 | 2026-12-23 | A retradução inteira do README e do PLAYBOOK perdeu consertos já revisados | regras no pedido do tradutor e conferência dos valores exatos | prompt |

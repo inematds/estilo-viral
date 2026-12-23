@@ -28,7 +28,7 @@ Copia el motivo y la estructura, nunca la escena, la marca ni el rostro de otra 
 
 - Que el video se vuelva viral. El tema, el título, el día y la suerte influyen mucho.
 - Descargar videos de otras personas. Tú entregas archivos que puedes usar y estos quedan fuera del repositorio (`trabalho/`).
-- Grabar o generar escenas. El kit arma el video con las fotos, los videos y la voz que le entregues. El plan indica qué falta. Los generadores de video de pago **no se probaron** en este kit.
+- Filmar o generar escenas por su cuenta. El kit arma el video con las fotos, los videos y la voz que le entregues. El plan te dice qué falta y `pedidos` prepara el texto para que lo pegues en un generador. Probamos una imagen hecha con Codex, desde el pedido hasta el montaje. **Todavía no hemos probado un generador de video** con este kit.
 
 ---
 
@@ -58,7 +58,7 @@ Ejecuta los comandos desde la raíz de este repositorio.
 | 1 | Comparar los dos grupos (5 o más videos en cada uno) | `python3 -m kit comparar trabalho/refs` | 🧠⚙️ |
 | 2 | Preparar la hoja de fotogramas y la ficha, y escribir y comprobar los porqués | `python3 -m kit ficha trabalho/refs/deram-certo/referencia.mp4 trabalho/ficha` → `python3 -m kit porques trabalho/ficha/referencia-porques.json`; con 2 fichas o más, `python3 -m kit repeticao trabalho/ficha/*-porques.json` | ⚙️🤖 |
 | 3 | Escribir hasta 10 reglas y aprobarlas | `python3 -m kit regras regras.json` | 🤖🧠 |
-| 4 | Convertir el guion en un plan, con una imagen por frase | `python3 -m kit plano roteiro.txt plano.json` → `python3 -m kit conferir-plano plano.json --regras regras.json` | 🤖🧠 |
+| 4 | Convertir el guion en un plan, con una imagen por frase | `python3 -m kit plano roteiro.txt plano.json` → `python3 -m kit conferir-plano plano.json --regras regras.json` → `python3 -m kit pedidos plano.json` | 🤖🧠 |
 | 5 | Probar los 3 primeros segundos (si quieres, antes puedes probar solo con una imagen fija: `abertura.png`) | `python3 -m kit gancho abertura.mp4 trabalho/gancho --assunto "Este vestido tiene un bolsillo oculto"` | 🤖 |
 | 6 | Montar el video con tus fotos, videos y voz, medirlo según las reglas y pasarlo por los tres revisores | `python3 -m kit montar plano.json video.mp4 --vozes trabalho/voz` → `python3 -m kit testar regras.json video.mp4` → `python3 -m kit juri video.mp4 regras.json trabalho/juri` | 🤖⚙️ |
 | 7 | Ver el video y comentar para reescribir la regla | `python3 -m kit nota regras.json R3 "<tu comentario>" "<regla nueva>" --reprovado video.mp4` | 🧠⚙️ |
@@ -71,12 +71,14 @@ Códigos de salida: `0` aprobado · `1` rechazado · `2` la IA no respondió (no
   `--motores` en `juri` (orden: claridad, ritmo, estilo).
 - **Montaje:** cada escena del plan indica un `arquivo` (foto o video), un `texto` para la pantalla y, si es un video, el `inicio`. Los archivos de voz son
   `1.wav`, `2.wav`… (o `.m4a`), uno por frase. Sin `--vozes`, obtienes una vista previa sin audio.
+- **Genera contenido con la IA que prefieras.** En cada escena cuyo campo `origem` tenga el valor `gerar` (generar), elige `imagem` (imagen, la opción predeterminada) o `vídeo` (video) en `gerar_como`. `python3 -m kit pedidos plano.json` escribe en `pedidos.md` un texto por escena que puedes pegar en cualquier generador. Genera el contenido donde prefieras, guarda los archivos en `geradas/` con los nombres indicados y vuelve a ejecutar el comando. El kit agrega los archivos al plan. El kit no llama a ningún generador ni consume créditos de generación.
 - **Lo que se repite es parte del estilo:** `repeticao` separa los momentos que aparecen en 2 videos o más de los que aparecen en uno solo.
 - **Una regla que sí filtra:** con `--reprovado`, `nota` mide el video que rechazaste. Si el video cumple la regla nueva, la regla es demasiado permisiva y no se
   guarda. Hazla más estricta con `--min` y `--max`. En una regla que se comprueba a ojo, mira el video y confirma con `--barra` y la pregunta nueva en `--olho`.
 - **Duelo a ciegas (extra):** `python3 -m kit duelo video.mp4 trabalho/refs/deram-certo/referencia.mp4 trabalho/duelo` muestra los dos videos sin nombre y en un orden
   elegido al azar. Un empate no cuenta como victoria y el resultado no se incluye en el recuento de los tres revisores.
 - **Lo que los revisores no ven:** miran fotogramas fijos. El sonido y el movimiento figuran como “não conferidos” (sin verificar). Mira el video con el sonido activado.
+- **Otra skill para la misma tarea (opcional).** En [terceiros/clone](terceiros/clone) encontrarás `clone`, tal como la distribuye su autor, Jack Roberts. Crea una pizarra con los momentos del video y ejecuta evaluaciones por separado. Está en inglés, requiere `numpy` y `Pillow`, y el kit funciona sin ella. Consulta el reconocimiento al autor y las precauciones en [terceiros/AVISO.md](terceiros/AVISO.md).
 - **Cambiar el modelo:** `ESTILO_CODEX_MODELO` y `ESTILO_CLAUDE_MODELO`. Si no las defines, se usa el modelo predeterminado del programa.
 - **Suscripción, no API:** el kit elimina las claves de API del entorno antes de llamar a `codex` y `claude`.
 - `python3 -m kit medidas` enumera las 13 métricas que puede usar una regla.
@@ -98,6 +100,7 @@ Códigos de salida: `0` aprobado · `1` rechazado · `2` la IA no respondió (no
 
 ## Qué cambió
 
+- **1.2.0 (23 de diciembre de 2026).** `pedidos` escribe el texto para cada escena que quieras generar con cualquier generador de imágenes o video. El kit incluye la skill `clone` con reconocimiento a su autor. `juri`, `nota`, `gancho` y `repeticao` rechazan respuestas incompletas. `repeticao` requiere que cada ficha tenga un campo `id`. Las fichas de la versión 1.0 no tienen ese campo.
 - **1.1.0 (23/12/2026):** la ficha incluye “cómo se mueve” y una prueba para ver qué pasa al quitar la imagen. Se incorporaron `repeticao`, `duelo` y `nota --reprovado`. `gancho` acepta una imagen fija, el revisor
   de estilo verifica regla por regla y el [PLAYBOOK](PLAYBOOK.es.md) incluye instrucciones listas para pegar en la IA en cada etapa. Las fichas y las reglas de la 1.0 siguen siendo válidas. El ejemplo es de la 1.0.
 - **1.0.0 (23/12/2026):** primera versión.
@@ -109,4 +112,4 @@ Códigos de salida: `0` aprobado · `1` rechazado · `2` la IA no respondió (no
 [Editor de Reels](https://github.com/inematds/editor-de-reels/blob/main/README.es.md) (limpia y finaliza tu grabación) ·
 [Claude edita seu vídeo](https://github.com/inematds/claude-edita-seu-video/blob/main/README.es.md) (edición de un video ya grabado).
 
-Gratis en [INEMA.CLUB](https://inema.club). Licencia MIT.
+Gratis en [INEMA.CLUB](https://inema.club). La licencia MIT se aplica al material de INEMA. El contenido de la carpeta `terceiros/` pertenece a otro autor (consulta el [aviso](terceiros/AVISO.md)).

@@ -37,13 +37,14 @@ kit/medir.py       vídeo → 13 números (trocas, movimento, brilho, silêncio,
 kit/comparar.py    deram certo × falharam, com "não separa" quando não separa
 kit/quadros.py     folha de quadros, ficha dos porquês e o que se repete entre vídeos
 kit/regras.py      até 10 regras, cada uma com porquê e conferência
-kit/plano.py       roteiro → uma imagem por frase
+kit/plano.py       roteiro → uma imagem por frase, e o pedido de cada cena a gerar
 kit/montar.py      plano + fotos, vídeos e voz → vídeo vertical
 kit/gancho.py      teste dos 3 segundos
 kit/juri.py        três revisores, teto de 4 rodadas
 kit/duelo.py       extra: o seu vídeo contra a referência, às cegas
 kit/comum.py       ffmpeg, JSON e a chamada da IA pela assinatura
 skill/estilo-viral/SKILL.md   o passo a passo para o Codex ou o Claude Code
+terceiros/clone/   extra: skill de outro autor, com crédito em terceiros/AVISO.md
 exemplo/           o caso completo: comparação, porquês, regras, plano, votos e o montador em código
 tests/             testes sem gastar cota
 trabalho/          os seus vídeos (fora do git)
@@ -117,6 +118,13 @@ como fazer, o porquê, a regra que ela cumpre e a transição. Para "gravar", di
 Diga o que gastaria crédito de algum serviço. Não gere nada antes do meu sim.
 ```
 Conferência: `python3 -m kit conferir-plano trabalho/plano.json --regras trabalho/regras.json` → `APROVADO`.
+Se alguma cena tem a origem `gerar`, escolha em `gerar_como` se ela é `imagem` (o padrão, mais barato) ou `vídeo`, e rode:
+```bash
+python3 -m kit pedidos trabalho/plano.json
+```
+Ele escreve `trabalho/pedidos.md`, com um pedido por cena. Cole no gerador que você usa; se a sua IA faz imagens, peça a ela. Veja o preço antes.
+Guarde cada arquivo em `trabalho/geradas/`, com o nome indicado, e rode o comando de novo.
+Conferência: `APROVADO: todas as cenas geradas têm arquivo no plano`. Enquanto faltar alguma, ele diz quantas.
 
 ### Passo 5: a abertura 🤖
 Primeiro, uma imagem parada (uma foto ou um desenho da primeira tela). Se ela não é entendida, mude a ideia antes de montar:

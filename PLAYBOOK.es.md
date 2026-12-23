@@ -39,13 +39,14 @@ kit/medir.py       video → 13 cifras (cambios de imagen, movimiento, brillo, s
 kit/comparar.py    deram-certo × falharam, con "não separa" (no distingue) si no distingue los grupos
 kit/quadros.py     hoja de fotogramas, ficha de los porqués y lo que se repite entre videos
 kit/regras.py      hasta 10 reglas, cada una con su motivo y una forma de verificarla
-kit/plano.py       guion → una imagen por frase
+kit/plano.py       guion → una imagen por frase y un texto para cada escena que quieras generar
 kit/montar.py      plan + fotos, videos y voz → video vertical
 kit/gancho.py      prueba de los 3 segundos
 kit/juri.py        tres revisores, con un máximo de 4 rondas
 kit/duelo.py       extra: tu video frente a la referencia, a ciegas
 kit/comum.py       ffmpeg, JSON y consultas a la IA mediante la suscripción
 skill/estilo-viral/SKILL.md   el paso a paso para Codex o Claude Code
+terceiros/clone/   skill opcional de otro autor, con reconocimiento en terceiros/AVISO.md
 exemplo/           el caso completo, con la comparación, los porqués, las reglas, el plan, los votos y el código de montaje
 tests/             pruebas que no consumen cuota
 trabalho/          tus videos (fuera de git)
@@ -123,6 +124,13 @@ hacia dónde mirar y cuántos segundos debe durar la toma. Indica qué consumir�
 antes de generar algo.
 ```
 Ejecuta `python3 -m kit conferir-plano trabalho/plano.json --regras trabalho/regras.json` y verifica que aparezca `APROVADO` (APROBADO).
+Si alguna escena tiene el valor `gerar` (generar) en el campo `origem`, elige `imagem` (imagen, la opción predeterminada y más económica) o `vídeo` (video) en `gerar_como` y ejecuta este comando:
+```bash
+python3 -m kit pedidos trabalho/plano.json
+```
+El comando crea `trabalho/pedidos.md` con un texto por escena. Pega cada texto en el generador que uses. Si tu IA crea imágenes, puedes pedírselas ahí mismo. Revisa el precio antes de generar.
+Guarda cada archivo en `trabalho/geradas/` con el nombre indicado y vuelve a ejecutar el comando.
+Cuando todas las escenas generadas tengan su archivo en el plan, verás `APROVADO: todas as cenas geradas têm arquivo no plano` (APROBADO). Mientras falten archivos, el kit te dirá cuántos faltan.
 
 ### Paso 5: la apertura 🤖
 Empieza con una imagen fija, ya sea una foto o un dibujo de la primera pantalla. Si cuesta entenderla, cambia la idea antes del montaje.

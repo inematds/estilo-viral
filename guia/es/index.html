@@ -549,7 +549,7 @@
 <div class="tres-c">
 <div class="bloco"><h3>🧠 IA por suscripción</h3><p class="mut">Redactar las razones, las reglas y el plan. Hacer la prueba de los 3 segundos y pasar por los tres revisores.</p></div>
 <div class="bloco"><h3>⚙️ Programa en tu equipo</h3><p class="mut">Medir, comparar, extraer fotogramas y verificar las reglas. No consume cuota.</p></div>
-<div class="bloco"><h3>🔌 API de un servicio</h3><p class="mut">Ninguna. Si quieres generar una imagen o un video con otro servicio, usas tu propia cuenta y cubres el costo. La IA te pide permiso antes.</p></div>
+<div class="bloco"><h3>🔌 API de un servicio</h3><p class="mut">Ninguna. El kit escribe el prompt de cada escena y tú lo pegas en el generador que quieras. Si el generador cobra, tú usas tu propia cuenta y cubres el costo, y la IA te pide permiso antes.</p></div>
 </div>
 <table class="tabela">
 <tr><th>Etapa</th><th>Quién la hace</th><th>Qué consume</th><th>Dónde se cambia el modelo</th></tr>
@@ -581,7 +581,7 @@
 <ul class="lista">
 <li><div><strong>Que el video se vuelva viral.</strong><span>Te ayuda a que el video sea claro y tenga un propósito.</span></div></li>
 <li><div><strong>Descargar videos de otras personas.</strong><span>Tú aportas los archivos que puedes usar.</span></div></li>
-<li><div><strong>Grabar o generar escenas por su cuenta.</strong><span>El plan te dice qué falta y el kit arma el video con lo que le das. No se probaron generadores de video de pago con este kit.</span></div></li>
+<li><div><strong>Grabar o generar escenas por su cuenta.</strong><span>El plan dice qué falta y el kit escribe el prompt de cada escena para que lo pegues en el generador que prefieras. Probamos una imagen hecha en Codex. Todavía no hemos probado ningún generador de video con este kit.</span></div></li>
 </ul>
 </div>
 </div>
@@ -624,6 +624,7 @@
 <details><summary>Estudiar el estilo</summary><p>Sigue la skill de Estilo Viral. Los videos que funcionaron están en [carpeta] y los que fallaron en [carpeta]. Todavía no armes nada. Compara los dos grupos. Completa la ficha de [2 o más videos] con lo que se ve, cómo se mueve y por qué funciona. Muestra qué se repite entre ellos. Quita lo que solo adorna. Al final, dame hasta 10 reglas. Para cada una, dime en qué me puedo fijar para detectar si no se cumple. Espera mi aprobación.</p></details>
 <details><summary>Hacer solo la apertura</summary><p>Todavía no hagas el video completo. Mi video trata sobre [tema en una frase]. Sigue mis reglas y crea primero una imagen fija de la apertura que un niño de 10 años pueda entender. Ponla a prueba en una conversación nueva. Si la apertura no se entiende, cambia la idea, no el acabado. Cuando pase la prueba, haz solo los 3 primeros segundos y vuelve a probar. Dime cuánto cuesta antes de hacer cualquier cosa que tenga un costo.</p></details>
 <details><summary>Armar el video</summary><p>Usa este guion: [guion]. Usa una imagen distinta por frase y sigue mis reglas. Usa lo que grabé. Genera solo lo que no se pueda grabar, después de decirme cuánto cuesta y recibir mi aprobación. Empieza por la parte más difícil y deja las transiciones para el final. Verifica el cumplimiento de las reglas y pide la evaluación de los tres revisores, con un máximo de 4 rondas. Muéstrame qué dijo cada uno y qué quedó sin verificar.</p></details>
+<details><summary>Generar las escenas que faltan</summary><p>Escribe los prompts de las escenas de mi plan que hay que generar. Prefiere las imágenes fijas y usa video solo cuando la acción sea el tema. Genera tú las imágenes si tienes esa herramienta. Yo genero lo demás en [mi generador]. Dime el precio y espera a que te dé permiso. Después, guarda cada archivo con el nombre indicado y muéstrame todo antes de armar el video.</p></details>
 <details><summary>Guardar el estilo</summary><p>Me gustó este video. Deja la lista más corta de reglas que permita reproducir este estilo, de preferencia con 7 o menos. Incluye una forma de verificar cada regla. Para el próximo video, lee esa lista antes de empezar.</p></details>
 <details><summary>Comentar después de cada video</summary><p>Un cambio: [lo que me molestó]. Reescribe una sola regla y demuestra que la versión que no me gustó incumple la regla nueva.</p></details>
 </div>
@@ -668,6 +669,8 @@
 <details><summary>¿Puedes dar un ejemplo para una tienda?</summary><p>Compartes tres cosas desde tu celular: una foto del vestido en un gancho, un video corto del bolsillo y otro de alguien con el vestido puesto. El titular dice "El vestido que vuela de la tienda". A mitad del video aparece "Pero casi nadie se fija en el bolsillo". Al final preguntas "¿Para el trabajo o para una fiesta?". Es el mismo estilo de nuestro ejemplo, aplicado a tu producto.</p></details>
 <details><summary>¿Cuántos videos necesito?</summary><p>Para comparar, necesitas al menos 5 por grupo. Lo ideal es tener unos 20 en total. Si tienes menos, salta la comparación y empieza por el porqué con un solo video.</p></details>
 <details><summary>¿Sirve para videos largos?</summary><p>La prueba se hizo con videos cortos. Si tu video es largo, empieza por el inicio. La prueba de los 3 segundos y el porqué de cada imagen se aplican igual.</p></details>
+<details><summary>¿Tengo que pagar por un generador de video?</summary><p>No. Puedes usar lo que grabaste, tus fotos o imágenes hechas con la IA que ya tienes contratada. El kit les da movimiento a las imágenes fijas. Si quieres usar un generador de video, cualquiera sirve porque el prompt no depende de la marca.</p></details>
+<details><summary>¿Qué es la skill "clone" que viene incluida?</summary><p>Es un extra creado por Jack Roberts, con reconocimiento al autor en el repositorio. Analiza un estilo en una pizarra y está en inglés. El kit funciona sin ella.</p></details>
 <details><summary>¿Qué otros kits de INEMA puedes usar junto con este?</summary><p>Para crear videos ilustrados con un estilo fijo, consulta <a href="https://inematds.github.io/estilo-em-skill/guia/es/">Estilo em Skill</a>. Para limpiar y darle los últimos retoques a tu grabación, usa <a href="https://inematds.github.io/editor-de-reels/guia/es/">Editor de Reels</a>. Para comprobar si una portada, un anuncio, una página o un texto se entienden, usa <a href="https://inematds.github.io/teste-3-segundos/guia/es/">Teste dos 3 Segundos</a>.</p></details>
 </div>
 </div></div></section>

@@ -38,6 +38,10 @@ def fonte():
     return "DejaVu Sans"
 
 
+def segundos_da_fala(fala):
+    return max(1.5, len(fala.split()) / 2.6)
+
+
 def _limpo(t):
     return " ".join(t.split()).replace("\\", "/").replace("{", "(").replace("}", ")")
 
@@ -77,7 +81,7 @@ def montar(plano, saida, vozes=None, tipo=None):
         tmp = Path(tmp)
 
         for k, (c, voz) in enumerate(zip(cenas, falas)):
-            dur = _seg(voz) + .25 if voz else max(1.5, len(c["fala"].split()) / 2.6)
+            dur = _seg(voz) + .25 if voz else segundos_da_fala(c["fala"])
             tempos.append(dur)
             arq, n = (pasta / c["arquivo"]).resolve(), round(dur * FPS)
             if arq.suffix.lower() in FOTOS:   # aproximação lenta, a partir de uma imagem maior para não tremer

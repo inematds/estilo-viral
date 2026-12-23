@@ -37,13 +37,14 @@ kit/medir.py       video → 13 measurements (image changes, motion, brightness,
 kit/comparar.py    compares deram-certo and falharam, with "não separa" (does not distinguish) when a metric cannot tell the groups apart
 kit/quadros.py     contact sheet, rationale sheet, and patterns shared across videos
 kit/regras.py      up to 10 rules, each with a rationale and a way to check it
-kit/plano.py       script → one image per sentence
+kit/plano.py       script → one image per sentence, plus a prompt for each scene you need to generate
 kit/montar.py      plan + photos, videos, and voice → vertical video
 kit/gancho.py      3-second test
 kit/juri.py        three reviewers, up to 4 rounds
 kit/duelo.py       extra blind comparison between your video and the reference
 kit/comum.py       ffmpeg, JSON, and AI calls through your subscription
 skill/estilo-viral/SKILL.md   step-by-step instructions for Codex or Claude Code
+terceiros/clone/   optional skill by another author, with attribution in terceiros/AVISO.md
 exemplo/           the full example with comparison, rationales, rules, plan, votes, and assembly code
 tests/             tests that consume no quota
 trabalho/          your videos (outside git)
@@ -119,6 +120,13 @@ gerar (generate), código (create with code), or pronto (use an existing file). 
 where to look, and how many seconds to record. Flag anything that would use service credits. Wait for my go-ahead before generating anything.
 ```
 Run `python3 -m kit conferir-plano trabalho/plano.json --regras trabalho/regras.json` and look for `APROVADO` (APPROVED).
+For any scene with `origem` set to `gerar` (generate), set `gerar_como` to `imagem` (image, the cheaper default) or `vídeo` (video). Then run this command:
+```bash
+python3 -m kit pedidos trabalho/plano.json
+```
+The kit writes one prompt per scene in `trabalho/pedidos.md`. Paste each prompt into your usual generator. If the AI you already use can make images, you can ask it to make them. Check the price first.
+Save each file in `trabalho/geradas/` under the name listed, then run the command again.
+When every file is in place, you’ll see `APROVADO: todas as cenas geradas têm arquivo no plano` (APPROVED — every generated scene has a file in the plan). If any files are missing, the kit tells you how many.
 
 ### Step 5: test the opening 🤖
 Start with a still image, either a photo or a sketch of the first screen. If the viewer can’t understand it, change the idea before assembling the video.

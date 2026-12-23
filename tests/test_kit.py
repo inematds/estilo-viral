@@ -251,6 +251,31 @@ class Plano(Base):
         self.assertIn("'R9' não existe", saida)
 
 
+    def test_pedidos_servem_em_qualquer_gerador(self):
+        (self.d / "pg").mkdir()
+        base = {"imagem": "uma vendedora dobra um vestido", "como_fazer": "luz de janela, plano médio", "por_que": "mostra o cuidado com a peça", "origem": "gerar"}
+        p = self.grava("pg/plano.json", {"cenas": [
+            {**base, "n": 1, "fala": "Olha este vestido."}, {**base, "n": 2, "fala": "uma dez palavras aqui para dar mais de três segundos hoje", "gerar_como": "video"},
+            {**base, "n": 3, "fala": "Fim.", "origem": "gravar"}]})
+        r, txt = quieto(main, ["pedidos", str(p)])
+        self.assertEqual(r, 1)
+        self.assertIn("1 imagem(ns) e 1 vídeo(s)", txt)
+        md = (self.d / "pg/pedidos.md").read_text()
+        self.assertIn("geradas/cena-1.png", md)
+        self.assertIn("geradas/cena-2.mp4", md)
+        self.assertIn("Duração: 5 segundos", md)
+        self.assertNotIn("Cena 3", md)
+        (self.d / "pg/geradas/cena-1.webp").write_bytes(b"x")
+        (self.d / "pg/geradas/cena-2.png").write_bytes(b"x")   # foto não serve para uma cena de vídeo
+        self.assertEqual(quieto(plano.pedidos, p)[0], 1)
+        self.assertEqual([c.get("arquivo") for c in json.loads(p.read_text())["cenas"]], ["geradas/cena-1.webp", None, None])
+        (self.d / "pg/geradas/cena-2.mp4").write_bytes(b"x")
+        self.assertEqual(quieto(plano.pedidos, p)[0], 0)
+        ruim = self.grava("pg/ruim.json", {"cenas": [{**base, "n": 1, "fala": "Oi.", "gerar_como": "filme"}]})
+        self.assertEqual(quieto(plano.pedidos, ruim)[0], 1)
+        self.assertIn("'gerar_como'", quieto(plano.conferir, ruim)[1])
+
+
 class Montar(Base):
     def setUp(self):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(self.rapido), "-frames:v", "1", str(self.d / "foto.png")], check=True)

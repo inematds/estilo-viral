@@ -28,7 +28,7 @@ Copy the reasoning and structure, never someone else's scene, brand, or face. Do
 
 - That your video will go viral. The topic, title, day, and luck all matter.
 - That the kit will download someone else's video. You provide files you can use, and they stay outside the repository (`trabalho/`).
-- That the kit will film or generate scenes. It assembles the photos, videos, and voice recordings you provide. The plan tells you what's missing. Paid video generators **haven't been tested** with this kit.
+- Film or generate scenes on its own. The kit puts your video together using the photos, clips, and voice recording you provide. The plan shows what’s missing, and `pedidos` writes prompts you can paste into a generator. We tested the full process with a Codex-generated image, from prompt to final edit. **Video generation hasn’t been tested yet** with this kit.
 
 ---
 
@@ -58,7 +58,7 @@ Run the commands from the root of this repository.
 | 1 | Compare the two groups (5 or more videos in each) | `python3 -m kit comparar trabalho/refs` | 🧠⚙️ |
 | 2 | Generate a contact sheet and an analysis sheet, then write and check the reasoning | `python3 -m kit ficha trabalho/refs/deram-certo/referencia.mp4 trabalho/ficha` → `python3 -m kit porques trabalho/ficha/referencia-porques.json`; with 2 or more analysis sheets, `python3 -m kit repeticao trabalho/ficha/*-porques.json` | ⚙️🤖 |
 | 3 | Write and approve up to 10 rules | `python3 -m kit regras regras.json` | 🤖🧠 |
-| 4 | Turn the script into a plan, with one visual per sentence | `python3 -m kit plano roteiro.txt plano.json` → `python3 -m kit conferir-plano plano.json --regras regras.json` | 🤖🧠 |
+| 4 | Turn the script into a plan, with one visual per sentence | `python3 -m kit plano roteiro.txt plano.json` → `python3 -m kit conferir-plano plano.json --regras regras.json` → `python3 -m kit pedidos plano.json` | 🤖🧠 |
 | 5 | Test the first 3 seconds (optionally start with a still image, `abertura.png`) | `python3 -m kit gancho abertura.mp4 trabalho/gancho --assunto "This dress has a hidden pocket"` | 🤖 |
 | 6 | Assemble your photos, videos, and voice recordings, measure the result against the rules, and send it to all three reviewers | `python3 -m kit montar plano.json video.mp4 --vozes trabalho/voz` → `python3 -m kit testar regras.json video.mp4` → `python3 -m kit juri video.mp4 regras.json trabalho/juri` | 🤖⚙️ |
 | 7 | Watch and comment. Your feedback rewrites the rule | `python3 -m kit nota regras.json R3 "<your comment>" "<new rule>" --reprovado video.mp4` | 🧠⚙️ |
@@ -71,12 +71,14 @@ Exit codes: `0` approved · `1` rejected · `2` the AI didn't respond (doesn't c
   `--motores` in `juri` (in order: clarity, pacing, style).
 - **Assembly:** each scene in the plan specifies an `arquivo` (photo or video), on-screen `texto`, and, for video, `inicio`. Voice recordings are
   `1.wav`, `2.wav`… (or `.m4a`), one per sentence. If you omit `--vozes`, you get a silent preview.
+- **Use any AI generator you like.** For each scene with `origem` set to `gerar` (generate), set `gerar_como` to `imagem` (image, the default) or `vídeo` (video). `python3 -m kit pedidos plano.json` writes one prompt per scene in `pedidos.md` for you to use with any generator. Save the files in `geradas/` under the names listed, then run the command again. The kit adds the files to the plan without calling a generator or using generation credits.
 - **Recurring choices make up the style:** `repeticao` identifies which moments appear in 2 or more videos and which appear in just one.
 - **A rule that actually catches failures:** with `--reprovado`, `nota` measures the video you rejected. If the video passes the new rule, the rule is too lenient and the kit skips
   saving it. Tighten it with `--min` and `--max`. For a rule you check by eye, watch the video, then confirm with `--barra` and the new question in `--olho`.
 - **Blind comparison (extra):** `python3 -m kit duelo video.mp4 trabalho/refs/deram-certo/referencia.mp4 trabalho/duelo` shows both videos without names and in random
   order. A tie doesn't count as a win, and the result is separate from the three reviewers' votes.
 - **What the reviewers can't assess:** they look at still frames. Sound and motion come back as “não conferidos” (not checked). Watch the video with sound on.
+- **Optional skill for the same job.** You’ll find Jack Roberts’s `clone` in [terceiros/clone](terceiros/clone), as he distributes it. It lays out the key moments of the video on a whiteboard and runs separate reviews. It’s in English and requires `numpy` and `Pillow`. The kit works without it. See [terceiros/AVISO.md](terceiros/AVISO.md) for attribution and usage notes.
 - **Changing the model:** set `ESTILO_CODEX_MODELO` and `ESTILO_CLAUDE_MODELO`. If unset, the kit uses the program's defaults.
 - **Runs through your subscription:** the kit removes API keys from the environment before calling `codex` and `claude`.
 - `python3 -m kit medidas` lists the 13 metrics a rule can use.
@@ -98,6 +100,7 @@ Exit codes: `0` approved · `1` rejected · `2` the AI didn't respond (doesn't c
 
 ## What's changed
 
+- **1.2.0 (December 23, 2026).** `pedidos` writes a prompt for each scene you need to generate, ready to paste into any image or video generator. The kit now includes the `clone` skill with attribution to its author. `juri`, `nota`, `gancho`, and `repeticao` reject incomplete responses. `repeticao` requires an `id` on each record, so records from 1.0 need one added.
 - **1.1.0 (December 23, 2026):** analysis sheets now include “how it moves” and a test for what happens if you remove a shot. Added `repeticao`, `duelo`, and `nota --reprovado`. `gancho` accepts still images, the style reviewer
   checks each rule individually, and the [PLAYBOOK](PLAYBOOK.en.md) has ready-to-use prompts for each step. Analysis sheets and rules from 1.0 still work. The example is from 1.0.
 - **1.0.0 (December 23, 2026):** first release.
@@ -109,4 +112,4 @@ Exit codes: `0` approved · `1` rejected · `2` the AI didn't respond (doesn't c
 [Editor de Reels](https://github.com/inematds/editor-de-reels/blob/main/README.en.md) (clean up and finish your recording) ·
 [Claude edita seu vídeo](https://github.com/inematds/claude-edita-seu-video/blob/main/README.en.md) (edit prerecorded video).
 
-Free on [INEMA.CLUB](https://inema.club). MIT license.
+Free on [INEMA.CLUB](https://inema.club). INEMA’s work is under the MIT license. The contents of `terceiros/` are by another author. See the [notice](terceiros/AVISO.md).

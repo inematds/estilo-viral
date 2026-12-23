@@ -33,6 +33,7 @@ def main(argv=None):
     nt.add_argument("--barra", action="store_true", help="em regra de olho: você assistiu ao vídeo rejeitado e a regra nova barra ele")
     c("plano", "roteiro.txt vira plano.json, uma imagem por frase", "roteiro", "saida")
     c("conferir-plano", "confere o plano", "plano").add_argument("--regras")
+    c("pedidos", "escreve o pedido de cada cena 'gerar', para colar em qualquer gerador de imagem ou vídeo", "plano")
     m = c("montar", "monta o vídeo vertical com o plano e os seus arquivos", "plano", "saida")
     m.add_argument("--vozes", help="pasta com 1.wav, 2.wav… (uma gravação por frase)")
     m.add_argument("--fonte", help="nome de uma fonte instalada, ex.: Arial Black")
@@ -78,6 +79,8 @@ def main(argv=None):
         return plano.criar(a.roteiro, a.saida)
     if a.cmd == "conferir-plano":
         return plano.conferir(a.plano, a.regras)
+    if a.cmd == "pedidos":
+        return plano.pedidos(a.plano)
     if a.cmd == "montar":
         return montar.montar(a.plano, a.saida, a.vozes, a.fonte)
     if a.cmd == "gancho":

@@ -54,6 +54,7 @@ Se a pessoa seguir só elas, o estilo sai de novo? Se não, falta uma. Se uma po
 Com o roteiro da pessoa em `roteiro.txt`: `python3 -m kit plano roteiro.txt plano.json`. Cada frase ganha a sua imagem, a origem
 (gravar, gerar, código, pronto), o porquê, a regra que ela cumpre e a transição. O que for "gravar" vira uma lista curta de
 tomadas: onde ficar, para onde olhar, quantos segundos. Filme o que der para filmar e gere só o que não der.
+Em cena com a origem "gerar", escolha `gerar_como`: `imagem` (o padrão, mais barato; o `montar` faz a aproximação lenta) ou `vídeo`, só quando a ação é o assunto.
 Número na tela leva a unidade ao lado. Dois momentos com a mesma função são repetição: o conferidor avisa. `python3 -m kit conferir-plano plano.json --regras regras.json`.
 **PARE: mostre o plano, as tomadas e o que custa crédito.**
 
@@ -66,6 +67,9 @@ da abertura, não o acabamento, antes de montar o resto. A pergunta e o nome do 
 
 ## 6. Montar e passar pelos três revisores
 Comece pela **parte mais difícil**: se ela não der certo, você descobre logo. Faça todas as imagens primeiro e deixe as transições por último.
+**Cenas a gerar:** `python3 -m kit pedidos plano.json` escreve `pedidos.md`, um pedido por cena, que serve em qualquer gerador. Use o que a pessoa já tem
+(a sua própria ferramenta de imagem, se houver; senão, ela cola o pedido onde preferir). Não indique marca nem assine nada por ela.
+Guarde cada arquivo em `geradas/` com o nome indicado e rode de novo, até `APROVADO`: o kit põe os arquivos no plano. Olhe cada imagem antes de montar.
 Antes de qualquer coisa paga, diga o preço e espere o sim.
 Para cada frase, peça ou localize o arquivo (foto ou vídeo) e escreva no plano `arquivo`, `texto` (a manchete da tela) e, em vídeo,
 `inicio` (o segundo em que a parte boa começa). Os caminhos são relativos à pasta do `plano.json`. A pessoa grava uma fala por frase:
@@ -89,3 +93,6 @@ sorteada, e escolhe o mais bem editado. Os critérios são fixos: as regras não
 Junte `--reprovado <video que ela não gostou>.mp4`: a regra nova tem de barrar esse vídeo. Se ele passa, a regra está frouxa e não é gravada.
 Em regra de olho, o programa não confere: assista ao vídeo rejeitado e, se a regra nova barra ele, rode com `--barra` e a pergunta nova em `--olho "…?"`.
 A palavra da pessoa vale mais que a dos revisores. No próximo vídeo, leia `regras.json` primeiro e comece no passo 4.
+
+## Extra: a skill `clone`
+Em `terceiros/clone/` há uma skill de outro autor para o mesmo trabalho, em inglês. Só a use se a pessoa pedir, e leia antes `terceiros/AVISO.md`.
