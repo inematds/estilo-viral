@@ -130,7 +130,7 @@ python3 -m kit pedidos trabalho/plano.json
 ```
 El comando crea `trabalho/pedidos.md` con un texto por escena. Pega cada texto en el generador que uses. Si tu IA crea imágenes, puedes pedírselas ahí mismo. Revisa el precio antes de generar.
 Guarda cada archivo en `trabalho/geradas/` con el nombre indicado y vuelve a ejecutar el comando.
-Cuando todas las escenas generadas tengan su archivo en el plan, verás `APROVADO: todas as cenas geradas têm arquivo no plano` (APROBADO). Mientras falten archivos, el kit te dirá cuántos faltan.
+Cuando todas las escenas generadas tengan su archivo en el plan, verás `APROVADO: todas as cenas geradas têm arquivo no plano` (APROBADO). Mientras falten archivos, el kit te dirá cuántos faltan. La primera vez es lo normal, no un error.
 
 ### Paso 5: la apertura 🤖
 Empieza con una imagen fija, ya sea una foto o un dibujo de la primera pantalla. Si cuesta entenderla, cambia la idea antes del montaje.

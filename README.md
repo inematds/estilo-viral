@@ -66,7 +66,7 @@ Saídas: `0` aprovado · `1` reprovado · `2` a IA não respondeu (não vale com
   `--motores` no `juri` (ordem: clareza, ritmo, estilo).
 - **Montar:** cada cena do plano aponta um `arquivo` (foto ou vídeo), um `texto` para a tela e, em vídeo, o `inicio`. As vozes são
   `1.wav`, `2.wav`… (ou `.m4a`), uma por frase. Sem `--vozes`, sai uma prévia muda.
-- **Gerar com a IA que você quiser:** em cada cena com a origem `gerar`, ponha `gerar_como` como `imagem` (o padrão) ou `vídeo`. `python3 -m kit pedidos plano.json` escreve um pedido por cena em `pedidos.md`, sem depender de marca nenhuma. Gere onde preferir, guarde em `geradas/` com o nome indicado e rode de novo: o kit põe os arquivos no plano. Ele não chama gerador nem gasta crédito.
+- **Gerar com a IA que você quiser:** em cada cena com a origem `gerar`, ponha `gerar_como` como `imagem` (o padrão) ou `vídeo`. `python3 -m kit pedidos plano.json` escreve um pedido por cena em `pedidos.md`, na pasta do plano, sem depender de marca nenhuma. Gere onde preferir, guarde em `geradas/`, na mesma pasta, com o nome indicado e rode de novo: o kit põe os arquivos no plano. Ele não chama gerador nem gasta crédito.
 - **O que se repete é estilo:** `repeticao` separa os momentos que aparecem em 2 vídeos ou mais dos que são de um vídeo só.
 - **Regra que barra de verdade:** com `--reprovado`, o `nota` mede o vídeo que você rejeitou. Se ele passa na regra nova, ela está frouxa e não é
   gravada; aperte com `--min` e `--max`. Em regra de olho, você assiste e confirma com `--barra` e a pergunta nova em `--olho`.

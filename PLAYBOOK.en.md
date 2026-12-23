@@ -126,7 +126,7 @@ python3 -m kit pedidos trabalho/plano.json
 ```
 The kit writes one prompt per scene in `trabalho/pedidos.md`. Paste each prompt into your usual generator. If the AI you already use can make images, you can ask it to make them. Check the price first.
 Save each file in `trabalho/geradas/` under the name listed, then run the command again.
-When every file is in place, you’ll see `APROVADO: todas as cenas geradas têm arquivo no plano` (APPROVED — every generated scene has a file in the plan). If any files are missing, the kit tells you how many.
+When every file is in place, you’ll see `APROVADO: todas as cenas geradas têm arquivo no plano` (APPROVED — every generated scene has a file in the plan). If any files are missing, the kit tells you how many. That’s normal the first time you run it, not an error.
 
 ### Step 5: test the opening 🤖
 Start with a still image, either a photo or a sketch of the first screen. If the viewer can’t understand it, change the idea before assembling the video.

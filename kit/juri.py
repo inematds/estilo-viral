@@ -123,7 +123,7 @@ def rodar_juri(video, regras_arq, pasta, motores=None):
     print(f"Rodada {n} de {TETO}")
     for papel, v in votos.items():
         print(f"  {'SIM' if v['aprova'] else 'NÃO'} {papel} ({v['motor']}) nota {v.get('nota')}" + (f" — não vale: {v['falhou']}" if v.get("falhou") else ""))
-        for d in v["defeitos"]:
+        for d in [] if v.get("falhou") else v["defeitos"]:
             print(f"      {d.get('tempo_s')}s: {d.get('defeito')} → {d.get('conserto')}")
     if votos["clareza"].get("so_imagens") is False:
         print("  Sem as letras, as imagens não contam a história sozinhas. Não reprova, mas vale pensar em outra imagem.")

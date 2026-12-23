@@ -124,7 +124,7 @@ python3 -m kit pedidos trabalho/plano.json
 ```
 Ele escreve `trabalho/pedidos.md`, com um pedido por cena. Cole no gerador que você usa; se a sua IA faz imagens, peça a ela. Veja o preço antes.
 Guarde cada arquivo em `trabalho/geradas/`, com o nome indicado, e rode o comando de novo.
-Conferência: `APROVADO: todas as cenas geradas têm arquivo no plano`. Enquanto faltar alguma, ele diz quantas.
+Conferência: `APROVADO: todas as cenas geradas têm arquivo no plano`. Enquanto faltar alguma, ele diz quantas; na primeira vez isso é o normal, não é erro.
 
 ### Passo 5: a abertura 🤖
 Primeiro, uma imagem parada (uma foto ou um desenho da primeira tela). Se ela não é entendida, mude a ideia antes de montar:

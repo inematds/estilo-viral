@@ -27,7 +27,7 @@ def criar(roteiro, saida):
         raise SystemExit("o roteiro está vazio")
     if Path(saida).exists():
         raise SystemExit(f"{saida} já existe; apague ou use outro nome")
-    gravar(saida, {"cenas": [{"n": n, "fala": f, "imagem": "", "origem": "", "como_fazer": "", "arquivo": "", "texto": "", "por_que": "", "regra": "",
+    gravar(saida, {"cenas": [{"n": n, "fala": f, "imagem": "", "origem": "", "gerar_como": "", "como_fazer": "", "arquivo": "", "texto": "", "por_que": "", "regra": "",
                               "transicao": "fim" if n == len(fs) else ""} for n, f in enumerate(fs, 1)]})
     print(f"{len(fs)} frases → {saida}. Preencha a imagem, a origem, o porquê, a regra e a transição de cada uma.")
     return 0
@@ -93,11 +93,11 @@ def pedidos(arquivo):
     destino, faltam, mudou = pasta / "geradas", [], False
     destino.mkdir(exist_ok=True)
     for c in cenas:
-        if c.get("arquivo"):
-            if not (pasta / c["arquivo"]).is_file():
-                print(f"  AVISO cena {c['n']}: o plano aponta {c['arquivo']}, que não existe. Apague o campo 'arquivo' para refazer o pedido")
-            continue
         tipos = VIDEOS if forma(c) == "vídeo" else FOTOS
+        if a := c.get("arquivo"):
+            if (pasta / a).is_file() and Path(a).suffix.lower() in tipos:
+                continue
+            print(f"  cena {c['n']}: {a} " + (f"não serve, a cena pede {forma(c)}" if (pasta / a).is_file() else "não existe mais") + "; refiz o pedido")
         prontos = sorted(f for f in destino.glob(f"cena-{c['n']}.*") if f.suffix.lower() in tipos)
         if prontos:
             c["arquivo"], mudou = f"geradas/{prontos[0].name}", True

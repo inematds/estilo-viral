@@ -271,6 +271,18 @@ class Plano(Base):
         self.assertEqual([c.get("arquivo") for c in json.loads(p.read_text())["cenas"]], ["geradas/cena-1.webp", None, None])
         (self.d / "pg/geradas/cena-2.mp4").write_bytes(b"x")
         self.assertEqual(quieto(plano.pedidos, p)[0], 0)
+        d = json.loads(p.read_text())
+        d["cenas"][0]["gerar_como"] = "vídeo"   # mudou de ideia: a foto que está no plano não serve mais
+        comum.gravar(p, d)
+        r, txt = quieto(plano.pedidos, p)
+        self.assertEqual((r, "não serve" in txt, "APROVADO" in txt), (1, True, False))
+        d["cenas"][0]["gerar_como"] = ""        # vazio é imagem
+        comum.gravar(p, d)
+        self.assertEqual(quieto(plano.pedidos, p)[0], 0)
+        (self.d / "pg/geradas/cena-2.mp4").unlink()
+        r, txt = quieto(plano.pedidos, p)
+        self.assertEqual((r, "não existe mais" in txt, "APROVADO" in txt), (1, True, False))
+        self.assertIn("geradas/cena-2.mp4", (self.d / "pg/pedidos.md").read_text())
         ruim = self.grava("pg/ruim.json", {"cenas": [{**base, "n": 1, "fala": "Oi.", "gerar_como": "filme"}]})
         self.assertEqual(quieto(plano.pedidos, ruim)[0], 1)
         self.assertIn("'gerar_como'", quieto(plano.conferir, ruim)[1])

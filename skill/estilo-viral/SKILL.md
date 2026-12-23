@@ -57,6 +57,9 @@ tomadas: onde ficar, para onde olhar, quantos segundos. Filme o que der para fil
 Em cena com a origem "gerar", escolha `gerar_como`: `imagem` (o padrão, mais barato; o `montar` faz a aproximação lenta) ou `vídeo`, só quando a ação é o assunto.
 Número na tela leva a unidade ao lado. Dois momentos com a mesma função são repetição: o conferidor avisa. `python3 -m kit conferir-plano plano.json --regras regras.json`.
 **PARE: mostre o plano, as tomadas e o que custa crédito.**
+**Cenas a gerar, depois do sim:** `python3 -m kit pedidos plano.json` escreve `pedidos.md`, um pedido por cena, que serve em qualquer gerador. Use o que a pessoa já tem
+(a sua própria ferramenta de imagem, se houver; senão, ela cola o pedido onde preferir). Não indique marca nem assine nada por ela.
+Guarde cada arquivo em `geradas/` com o nome indicado e rode de novo, até `APROVADO` (antes disso a saída é 1, que aqui só quer dizer "ainda falta gerar"): o kit põe os arquivos no plano. Olhe cada imagem antes de montar.
 
 ## 5. Testar os 3 primeiros segundos
 Comece por **uma imagem parada** da abertura: `python3 -m kit gancho abertura.png <pasta> --assunto "…"`. Mudar a ideia ali custa quase nada.
@@ -67,9 +70,6 @@ da abertura, não o acabamento, antes de montar o resto. A pergunta e o nome do 
 
 ## 6. Montar e passar pelos três revisores
 Comece pela **parte mais difícil**: se ela não der certo, você descobre logo. Faça todas as imagens primeiro e deixe as transições por último.
-**Cenas a gerar:** `python3 -m kit pedidos plano.json` escreve `pedidos.md`, um pedido por cena, que serve em qualquer gerador. Use o que a pessoa já tem
-(a sua própria ferramenta de imagem, se houver; senão, ela cola o pedido onde preferir). Não indique marca nem assine nada por ela.
-Guarde cada arquivo em `geradas/` com o nome indicado e rode de novo, até `APROVADO`: o kit põe os arquivos no plano. Olhe cada imagem antes de montar.
 Antes de qualquer coisa paga, diga o preço e espere o sim.
 Para cada frase, peça ou localize o arquivo (foto ou vídeo) e escreva no plano `arquivo`, `texto` (a manchete da tela) e, em vídeo,
 `inicio` (o segundo em que a parte boa começa). Os caminhos são relativos à pasta do `plano.json`. A pessoa grava uma fala por frase:
