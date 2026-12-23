@@ -56,9 +56,17 @@ def fim(erros, ok):
     return 1 if erros else 0
 
 
+def _sem_repetir(pares):
+    """O Python fica com a última de duas chaves iguais: um "falha" sumiria atrás de um "passa"."""
+    d = dict(pares)
+    if len(d) != len(pares):
+        raise ValueError("a IA respondeu duas vezes a mesma coisa no JSON; a resposta não conta")
+    return d
+
+
 def extrai_json(texto):
     """Último objeto JSON da resposta da IA (ela às vezes escreve algo em volta)."""
-    dec, achado, i = json.JSONDecoder(), None, 0
+    dec, achado, i = json.JSONDecoder(object_pairs_hook=_sem_repetir), None, 0
     while (i := texto.find("{", i)) >= 0:
         try:
             obj, n = dec.raw_decode(texto[i:])

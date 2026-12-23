@@ -74,7 +74,7 @@ Exit codes: `0` approved · `1` rejected · `2` the AI didn't respond (doesn't c
 - **Recurring choices make up the style:** `repeticao` identifies which moments appear in 2 or more videos and which appear in just one.
 - **A rule that actually catches failures:** with `--reprovado`, `nota` measures the video you rejected. If the video passes the new rule, the rule is too lenient and the kit skips
   saving it. Tighten it with `--min` and `--max`. For a rule you check by eye, watch the video, then confirm with `--barra` and the new question in `--olho`.
-- **Blind comparison (extra):** `python3 -m kit duelo video.mp4 referencia.mp4 trabalho/duelo` shows both videos without names and in random
+- **Blind comparison (extra):** `python3 -m kit duelo video.mp4 trabalho/refs/deram-certo/referencia.mp4 trabalho/duelo` shows both videos without names and in random
   order. A tie doesn't count as a win, and the result is separate from the three reviewers' votes.
 - **What the reviewers can't assess:** they look at still frames. Sound and motion come back as “não conferidos” (not checked). Watch the video with sound on.
 - **Changing the model:** set `ESTILO_CODEX_MODELO` and `ESTILO_CLAUDE_MODELO`. If unset, the kit uses the program's defaults.

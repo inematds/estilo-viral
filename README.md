@@ -53,7 +53,7 @@ Rode os comandos a partir da raiz deste repositório.
 | # | passo | comando | quem |
 |---|---|---|---|
 | 1 | Comparar os dois grupos (5 ou mais vídeos em cada) | `python3 -m kit comparar <pasta com deram-certo/ e falharam/>` | 🧠⚙️ |
-| 2 | Folha de quadros e ficha; escrever e conferir os porquês | `python3 -m kit ficha referencia.mp4 trabalho/ficha` → `python3 -m kit porques <ficha>.json`; com 2 fichas ou mais, `python3 -m kit repeticao <fichas>` | ⚙️🤖 |
+| 2 | Folha de quadros e ficha; escrever e conferir os porquês | `python3 -m kit ficha trabalho/refs/deram-certo/referencia.mp4 trabalho/ficha` → `python3 -m kit porques trabalho/ficha/referencia-porques.json`; com 2 fichas ou mais, `python3 -m kit repeticao trabalho/ficha/*-porques.json` | ⚙️🤖 |
 | 3 | Escrever até 10 regras e aprovar | `python3 -m kit regras regras.json` | 🤖🧠 |
 | 4 | Roteiro vira plano, uma imagem por frase | `python3 -m kit plano roteiro.txt plano.json` → `python3 -m kit conferir-plano plano.json --regras regras.json` | 🤖🧠 |
 | 5 | Teste dos 3 primeiros segundos (antes, se quiser, só uma imagem parada: `abertura.png`) | `python3 -m kit gancho abertura.mp4 trabalho/gancho --assunto "o que o vídeo quer dizer"` | 🤖 |
@@ -69,7 +69,7 @@ Saídas: `0` aprovado · `1` reprovado · `2` a IA não respondeu (não vale com
 - **O que se repete é estilo:** `repeticao` separa os momentos que aparecem em 2 vídeos ou mais dos que são de um vídeo só.
 - **Regra que barra de verdade:** com `--reprovado`, o `nota` mede o vídeo que você rejeitou. Se ele passa na regra nova, ela está frouxa e não é
   gravada; aperte com `--min` e `--max`. Em regra de olho, você assiste e confirma com `--barra` e a pergunta nova em `--olho`.
-- **Duelo cego (extra):** `python3 -m kit duelo video.mp4 referencia.mp4 trabalho/duelo` mostra os dois vídeos sem nome e em ordem
+- **Duelo cego (extra):** `python3 -m kit duelo video.mp4 trabalho/refs/deram-certo/referencia.mp4 trabalho/duelo` mostra os dois vídeos sem nome e em ordem
   sorteada. Empate não vale como vitória, e o resultado não entra na conta dos três revisores.
 - **O que os revisores não veem:** eles olham quadros parados. Som e movimento saem como "não conferidos": assista com o som ligado.
 - **Trocar o modelo:** `ESTILO_CODEX_MODELO` e `ESTILO_CLAUDE_MODELO`. Sem elas, vale o padrão do programa.

@@ -74,7 +74,7 @@ Códigos de salida: `0` aprobado · `1` rechazado · `2` la IA no respondió (no
 - **Lo que se repite es parte del estilo:** `repeticao` separa los momentos que aparecen en 2 videos o más de los que aparecen en uno solo.
 - **Una regla que sí filtra:** con `--reprovado`, `nota` mide el video que rechazaste. Si el video cumple la regla nueva, la regla es demasiado permisiva y no se
   guarda. Hazla más estricta con `--min` y `--max`. En una regla que se comprueba a ojo, mira el video y confirma con `--barra` y la pregunta nueva en `--olho`.
-- **Duelo a ciegas (extra):** `python3 -m kit duelo video.mp4 referencia.mp4 trabalho/duelo` muestra los dos videos sin nombre y en un orden
+- **Duelo a ciegas (extra):** `python3 -m kit duelo video.mp4 trabalho/refs/deram-certo/referencia.mp4 trabalho/duelo` muestra los dos videos sin nombre y en un orden
   elegido al azar. Un empate no cuenta como victoria y el resultado no se incluye en el recuento de los tres revisores.
 - **Lo que los revisores no ven:** miran fotogramas fijos. El sonido y el movimiento figuran como “não conferidos” (sin verificar). Mira el video con el sonido activado.
 - **Cambiar el modelo:** `ESTILO_CODEX_MODELO` y `ESTILO_CLAUDE_MODELO`. Si no las defines, se usa el modelo predeterminado del programa.

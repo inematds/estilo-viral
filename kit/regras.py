@@ -90,7 +90,15 @@ def nota(arquivo, rid, comentario, nova, minimo=None, maximo=None, reprovado=Non
         if "medida" not in conf:
             raise SystemExit(f"{rid} é conferida no olho; --min e --max só servem para regra com medida")
         conf.update({k: v for k, v in (("min", minimo), ("max", maximo)) if v is not None})
-    if olho:
+    if barra:   # a confirmação é sobre um vídeo e uma pergunta: sem os dois, a próxima conferência julgaria outra coisa
+        antiga = " ".join((conf.get("olho") or "").lower().split())
+        if not reprovado:
+            raise SystemExit("--barra confirma que a regra barra um vídeo: diga qual em --reprovado")
+        if not olho or not olho.strip() or " ".join(olho.lower().split()) == antiga:
+            raise SystemExit("--barra pede a pergunta da regra nova em --olho, diferente da antiga")
+    if olho is not None:
+        if not olho.strip():
+            raise SystemExit("--olho está vazio: escreva a pergunta que confere a regra")
         if "medida" in conf:
             raise SystemExit(f"{rid} é conferida por medida; --olho só serve para regra de olho")
         conf["olho"] = olho

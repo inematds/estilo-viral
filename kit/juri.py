@@ -35,6 +35,14 @@ def veredito(votos):
     return len(votos) == len(PAPEIS) and all(v.get("aprova") is True and not v.get("falhou") for v in votos.values())
 
 
+def defeito_completo(d):
+    if not isinstance(d, dict):
+        return False
+    t = d.get("tempo_s")
+    return (isinstance(t, (int, float)) and not isinstance(t, bool) and t >= 0
+            and all(isinstance(d.get(k), str) and d[k].strip() for k in ("defeito", "conserto")))
+
+
 def completo(papel, v):
     """Voto pela metade não é voto: diz o que faltou, ou None."""
     nota, defeitos = v.get("nota"), v.get("defeitos")
@@ -42,8 +50,8 @@ def completo(papel, v):
         return "não disse se aprova"
     if isinstance(nota, bool) or not isinstance(nota, (int, float)) or not 0 <= nota <= 10:
         return "não deu nota de 0 a 10"
-    if not isinstance(defeitos, list) or not all(isinstance(d, dict) and d.get("defeito") for d in defeitos):
-        return "não listou os defeitos no formato pedido"
+    if not isinstance(defeitos, list) or not all(defeito_completo(d) for d in defeitos):
+        return "não listou os defeitos no formato pedido (segundo, defeito e conserto)"
     if papel == "clareza" and not (isinstance(v.get("do_que_e"), str) and v["do_que_e"].strip() and isinstance(v.get("so_imagens"), bool)):
         return "não disse do que é o vídeo, ou se as imagens bastam"
     return None

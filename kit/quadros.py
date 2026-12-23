@@ -13,14 +13,16 @@ VAZIAS = ("bonito", "chama atenção", "chama a atenção", "fica legal", "moder
 NADA = ("nada", "nothing", "nenhuma", "não perde nada", "não se perde nada")
 
 
-def folha(video, tempos, saida, colunas=6, largura=300):
-    """Um quadro por tempo, lado a lado, em ordem."""
+def folha(video, tempos, saida, colunas=6, largura=300, todos=False):
+    """Um quadro por tempo, lado a lado, em ordem. Com `todos`, a falta de um quadro interrompe."""
     precisa("ffmpeg")
     Path(saida).parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         for n, t in enumerate(tempos):
             rodar(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", video, "-frames:v", "1", "-vf", f"scale={largura}:-2", f"{tmp}/{n:03d}.png"])
         n = len(list(Path(tmp).glob("*.png")))
+        if todos and n != len(tempos):
+            raise SystemExit(f"NÃO TESTADO: só consegui tirar {n} de {len(tempos)} quadros de {Path(video).name}. Exporte o vídeo de novo, com 24 quadros por segundo ou mais")
         linhas = -(-n // colunas)
         rodar(["ffmpeg", "-v", "error", "-y", "-i", f"{tmp}/%03d.png", "-vf", f"tile={min(n, colunas)}x{linhas}:padding=6", "-frames:v", "1", "-q:v", "3", saida])
     return saida
@@ -76,7 +78,10 @@ def repeticao(arquivos):
     for a in arquivos:
         d = ler(a)
         nome = d.get("video") or Path(a).stem
-        quem = d.get("id") or nome
+        quem = d.get("id")
+        if not quem:   # sem id, a ficha antiga e a nova do mesmo vídeo contariam como dois vídeos
+            erros.append(f"{a}: ficha da versão 1.0, sem 'id'. Rode `python3 -m kit ficha <video> <pasta nova>`: o id sai na ficha nova; copie para esta")
+            continue
         nomes[quem] = nome
         if e := erros_da_ficha(d)[0]:
             erros.append(f"{a}: a ficha ainda não passa em `porques` ({len(e)} erro(s)); termine antes de comparar")

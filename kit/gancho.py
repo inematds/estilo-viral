@@ -2,7 +2,7 @@
 from pathlib import Path
 
 from .comum import extrai_json, gravar, motores_prontos, perguntar, precisa, rodar
-from .medir import medir
+from .medir import duracao_da_imagem
 from .quadros import folha
 
 LEITOR = """Estas são imagens dos 3 primeiros segundos de um vídeo curto, em ordem, da esquerda para a direita.
@@ -38,11 +38,11 @@ def preparar(video, pasta):
         rodar(["ffmpeg", "-v", "error", "-y", "-i", video, "-frames:v", "1", "-q:v", "3", p / "gancho.jpg"])
         print(f"pronto: {p}/gancho.jpg e pergunta.txt (para testar à mão: abra uma conversa NOVA e cole a pergunta com a imagem)")
         return p / "gancho.jpg"
-    dur = medir(video)["medidas"]["duracao_s"]   # conta os quadros da imagem: o som pode ser mais longo
-    if dur < 3:
-        raise SystemExit(f"NÃO TESTADO: a abertura tem {dur:.1f} s. Monte com as primeiras cenas do plano, até completar 3 segundos")
+    dur = duracao_da_imagem(video)
+    if dur < 2.995:   # folga só para o arredondamento do próprio arquivo
+        raise SystemExit(f"NÃO TESTADO: a abertura tem {dur:.2f} s. Monte com as primeiras cenas do plano, até completar 3 segundos")
     rodar(["ffmpeg", "-v", "error", "-y", "-i", video, "-t", "3", "-c:v", "libx264", "-c:a", "aac", p / "gancho.mp4"])
-    folha(video, [0.1, 1.0, 1.9, 2.8], p / "gancho.jpg", colunas=4, largura=400)
+    folha(video, [0.1, 1.0, 1.9, 2.8], p / "gancho.jpg", colunas=4, largura=400, todos=True)
     print(f"pronto: {p}/gancho.mp4, gancho.jpg e pergunta.txt (para testar à mão: abra uma conversa NOVA e cole a pergunta com a imagem)")
     return p / "gancho.jpg"
 

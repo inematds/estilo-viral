@@ -1,4 +1,5 @@
 """Passo 1: transforma a edição de um vídeo em números. Só ffmpeg e a biblioteca padrão do Python."""
+import json
 import re
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -59,6 +60,13 @@ def trocas_suaves(qs, secos):
         if x >= base and x == max(perto) and all(abs(i - c) > 6 for c in secos + achados):
             achados.append(i)
     return achados
+
+
+def duracao_da_imagem(video):
+    """Do primeiro ao último quadro, sem arredondar e sem contar o som, que pode ser mais longo."""
+    linhas = rodar(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "packet=pts_time,duration_time", "-of", "json", video], binario=True)
+    ps = [(float(p["pts_time"]), float(p.get("duration_time") or 0)) for p in json.loads(linhas).get("packets", []) if p.get("pts_time")]
+    return max(a + d for a, d in ps) - min(a for a, _ in ps) if ps else 0.0
 
 
 def _som(video):

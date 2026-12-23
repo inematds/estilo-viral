@@ -144,8 +144,8 @@ class Porques(Base):
         self.assertEqual(quieto(quadros.conferir, self.grava("m.json", {"itens": [{**self.BOM, "como_se_move": "entra por baixo em meio segundo"}]}))[0], 0)
 
     def test_repeticao_separa_estilo_de_um_video_so(self):
-        a = self.grava("ra.json", {"video": "a.mp4", "itens": [{**self.BOM, "momento": "Virada"}, {**self.BOM, "momento": "receita", "por_que_esta_ali": "mostra o preparo que a manchete prometeu"}]})
-        b = self.grava("rb.json", {"video": "b.mp4", "itens": [{**self.BOM, "momento": "virada "}]})
+        a = self.grava("ra.json", {"video": "a.mp4", "id": "a", "itens": [{**self.BOM, "momento": "Virada"}, {**self.BOM, "momento": "receita", "por_que_esta_ali": "mostra o preparo que a manchete prometeu"}]})
+        b = self.grava("rb.json", {"video": "b.mp4", "id": "b", "itens": [{**self.BOM, "momento": "virada "}]})
         r, txt = quieto(quadros.repeticao, [a, b])
         self.assertEqual(r, 0)
         self.assertIn("virada (2 de 2 vídeos)", txt)
@@ -154,8 +154,12 @@ class Porques(Base):
         self.assertEqual(quieto(quadros.repeticao, [a, a])[0], 1)   # o mesmo vídeo duas vezes não é repetição
         x, y = (self.grava(f"r{i}.json", {"video": "video.mp4", "id": i, "itens": [{**self.BOM, "momento": "virada"}]}) for i in "xy")
         self.assertEqual(quieto(quadros.repeticao, [x, y])[0], 0)   # mesmo nome, conteúdo diferente
-        vazia = self.grava("rv.json", {"video": "v.mp4", "itens": [{"momento": "virada", "o_que_perde_sem": ""}]})
+        vazia = self.grava("rv.json", {"video": "v.mp4", "id": "v", "itens": [{"momento": "virada", "o_que_perde_sem": ""}]})
         self.assertEqual(quieto(quadros.repeticao, [b, vazia])[0], 1)
+        velha = self.grava("rb1.json", {"video": "b.mp4", "itens": [{**self.BOM, "momento": "virada"}]})   # a mesma b.mp4, na ficha da 1.0
+        r, txt = quieto(quadros.repeticao, [b, velha])
+        self.assertEqual(r, 1)
+        self.assertIn("sem 'id'", txt)
 
     def test_ficha_nao_se_mistura_com_a_de_outro_video_do_mesmo_nome(self):
         (self.d / "outra").mkdir(exist_ok=True)
@@ -188,7 +192,11 @@ class Regras(Base):
         self.assertEqual((d["regras"][0]["conferir"]["max"], d["historico"][0]["conferir_antes"]["min"]), (40, 30))
         antes = f.read_text()
         self.assertEqual(quieto(regras.nota, f, "R4", "x", "y", reprovado=self.rapido)[0], 2)
-        self.assertEqual(quieto(regras.nota, f, "R4", "x", "y", reprovado=self.rapido, barra=True)[0], 2)   # falta a pergunta nova
+        for ruim in ({"reprovado": self.rapido}, {"olho": "tem número?"}, {"reprovado": self.rapido, "olho": "  "}, {"reprovado": self.rapido, "olho": "Dá para  entender sem som?"}):
+            with self.assertRaises(SystemExit):   # --barra sem vídeo, sem pergunta, com pergunta em branco ou com a antiga
+                regras.nota(f, "R4", "x", "y", barra=True, **ruim)
+        with self.assertRaises(SystemExit):
+            regras.nota(f, "R4", "x", "y", olho=" ")
         self.assertEqual(quieto(regras.nota, f, "R4", "x", "visual premium")[0], 1)
         self.assertEqual(quieto(regras.nota, f, "R1", "x", "y", minimo=float("nan"))[0], 1)
         self.assertEqual(quieto(regras.nota, f, "R1", "x", "y", minimo=50, maximo=20)[0], 1)
@@ -307,7 +315,7 @@ class ComIA(Base):
         self.assertEqual((v["aprova"], v["regras"]["R3"], v.get("falhou")), (False, "não conferido", None))
         sim = {"aprova": True, "conhecia": False, "nota": 8, "defeitos": [], "regras": {"R1": "passa"}}
         self.assertTrue(juri.ler_voto("estilo", "codex", sim, ["R1"])["aprova"])
-        for ruim in ({"regras": None}, {"regras": {"R1": "não conferido"}}, {"conhecia": "true"}, {"aprova": "sim"}, {"nota": None}, {"defeitos": ["feio"]}, {"regras": {"R1": "falha", "r1": "passa"}}):
+        for ruim in ({"regras": None}, {"regras": {"R1": "não conferido"}}, {"conhecia": "true"}, {"aprova": "sim"}, {"nota": None}, {"defeitos": ["feio"]}, {"defeitos": [{"defeito": "x"}]}, {"defeitos": [{"tempo_s": "1", "defeito": "x", "conserto": "y"}]}, {"defeitos": [{"tempo_s": 1, "defeito": True, "conserto": "y"}]}, {"defeitos": [{"tempo_s": 1, "defeito": "x", "conserto": " "}]}, {"regras": {"R1": "falha", "r1": "passa"}}):
             self.assertIn("falhou", juri.ler_voto("estilo", "codex", {**sim, **ruim}, ["R1"]))
         self.assertIn("falhou", juri.ler_voto("estilo", "codex", sim, ["R1", "R2"]))
         self.assertIn("falhou", juri.ler_voto("clareza", "codex", sim, ["R1"]))
@@ -344,6 +352,17 @@ class ComIA(Base):
         curta = video(self.d / "curta.mp4", ["red"], 1.5)
         with self.assertRaises(SystemExit):
             quieto(gancho.testar, curta, self.d / "gc", "cores", "codex")
+        quase = self.d / "quase.mp4"   # 2,96 s de imagem com som mais longo: não são 3 segundos
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=s=180x320:r=25:d=2.96", "-f", "lavfi", "-i", "sine=d=4", "-c:a", "aac", "-pix_fmt", "yuv420p", str(quase)], check=True)
+        with self.assertRaisesRegex(SystemExit, "2.96"):
+            quieto(gancho.preparar, quase, self.d / "gq")
+        exata = self.d / "exata.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=s=180x320:r=24:d=3", "-pix_fmt", "yuv420p", str(exata)], check=True)
+        quieto(gancho.preparar, exata, self.d / "ge")
+        ralo = self.d / "ralo.mp4"   # 1 quadro por segundo: o de 2,8 s não existe
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=s=180x320:r=1:d=3", "-pix_fmt", "yuv420p", str(ralo)], check=True)
+        with self.assertRaisesRegex(SystemExit, "NÃO TESTADO"):
+            quieto(gancho.preparar, ralo, self.d / "gr")
 
     def test_gancho_sem_ia_nao_aprova(self):
         with mock.patch.object(gancho, "perguntar", side_effect=RuntimeError("sem login")):
@@ -385,6 +404,13 @@ class ComIA(Base):
             comum.gravar(self.d / f"teto/rodada-{n}.json", {})
         with mock.patch.object(juri, "perguntar", side_effect=AssertionError("não devia chamar a IA")):
             self.assertEqual(quieto(juri.rodar_juri, self.rapido, f, self.d / "teto")[0], 3)
+
+    def test_resposta_dupla_no_json_nao_conta(self):
+        with self.assertRaisesRegex(ValueError, "duas vezes"):
+            comum.extrai_json('{"aprova": true, "regras": {"R1": "falha", "R1": "passa"}}')
+        f = self.grava("rd.json", REGRAS)
+        with mock.patch.object(juri, "perguntar", return_value=SIM.replace('"R1": "passa"', '"R1": "falha", "R1": "passa"')):
+            self.assertEqual(quieto(juri.rodar_juri, self.rapido, f, self.d / "rd")[0], 2)
 
     def test_json_no_meio_do_texto_e_chave_fora(self):
         self.assertEqual(comum.extrai_json('claro!\n```json\n{"aprova": true, "x": {"y": 1}}\n```')["x"]["y"], 1)
