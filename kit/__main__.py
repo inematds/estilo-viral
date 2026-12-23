@@ -2,7 +2,7 @@
 import argparse
 import sys
 
-from . import comparar, gancho, juri, montar, plano, pronto, quadros, regras
+from . import comparar, duelo, gancho, juri, montar, plano, pronto, quadros, regras
 from .medir import MEDIDAS, medir
 
 
@@ -22,19 +22,27 @@ def main(argv=None):
     c("comparar", "compara <pasta>/deram-certo com <pasta>/falharam", "pasta")
     c("ficha", "folha de quadros + ficha dos porquês", "video", "saida")
     c("porques", "confere a ficha dos porquês", "arquivo")
+    c("repeticao", "o que se repete em 2 ou mais vídeos (estilo) e o que é de um só").add_argument("arquivos", nargs="+")
     c("regras", "confere as regras do estilo", "arquivo")
     c("testar", "mede o vídeo contra as regras", "regras", "video")
-    c("nota", "seu comentário reescreve uma regra", "regras", "id", "comentario", "nova")
+    nt = c("nota", "seu comentário reescreve uma regra", "regras", "id", "comentario", "nova")
+    nt.add_argument("--min", type=float, help="novo mínimo da medida da regra")
+    nt.add_argument("--max", type=float, help="novo máximo da medida da regra")
+    nt.add_argument("--reprovado", help="o vídeo que você rejeitou: a regra nova tem de barrar ele")
+    nt.add_argument("--olho", help="nova pergunta de conferência, em regra de olho")
+    nt.add_argument("--barra", action="store_true", help="em regra de olho: você assistiu ao vídeo rejeitado e a regra nova barra ele")
     c("plano", "roteiro.txt vira plano.json, uma imagem por frase", "roteiro", "saida")
     c("conferir-plano", "confere o plano", "plano").add_argument("--regras")
     m = c("montar", "monta o vídeo vertical com o plano e os seus arquivos", "plano", "saida")
     m.add_argument("--vozes", help="pasta com 1.wav, 2.wav… (uma gravação por frase)")
     m.add_argument("--fonte", help="nome de uma fonte instalada, ex.: Arial Black")
-    g = c("gancho", "teste dos 3 segundos", "video", "pasta")
+    g = c("gancho", "teste dos 3 segundos (vídeo, ou antes dele só uma imagem parada)", "video", "pasta")
     g.add_argument("--assunto", help="o que o vídeo quer dizer (sem ele, só prepara os arquivos)")
     g.add_argument("--leitor", choices=["codex", "claude"], help="padrão: a IA que estiver instalada")
     j = c("juri", "três revisores até concordarem", "video", "regras", "pasta")
     j.add_argument("--motores", help="quem faz clareza,ritmo,estilo; padrão: as IAs instaladas")
+    du = c("duelo", "extra: o seu vídeo contra a referência, às cegas", "meu", "referencia", "pasta")
+    du.add_argument("--motor", choices=["codex", "claude"], help="padrão: a IA que estiver instalada")
     a = p.parse_args(argv)
 
     if a.cmd == "pronto":
@@ -56,12 +64,16 @@ def main(argv=None):
         return 0
     if a.cmd == "porques":
         return quadros.conferir(a.arquivo)
+    if a.cmd == "repeticao":
+        return quadros.repeticao(a.arquivos)
+    if a.cmd == "duelo":
+        return duelo.rodar_duelo(a.meu, a.referencia, a.pasta, a.motor)
     if a.cmd == "regras":
         return regras.conferir(a.arquivo)
     if a.cmd == "testar":
         return regras.testar(a.regras, a.video)
     if a.cmd == "nota":
-        return regras.nota(a.regras, a.id, a.comentario, a.nova)
+        return regras.nota(a.regras, a.id, a.comentario, a.nova, a.min, a.max, a.reprovado, a.olho, a.barra)
     if a.cmd == "plano":
         return plano.criar(a.roteiro, a.saida)
     if a.cmd == "conferir-plano":

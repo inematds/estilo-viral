@@ -1,8 +1,11 @@
-"""Passo 4: a constituição do estilo. Poucas regras, cada uma com o porquê e um jeito de conferir."""
+"""Passo 3: a constituição do estilo. Poucas regras, cada uma com o porquê e um jeito de conferir."""
+import math
 from datetime import date
+from pathlib import Path
 
 from .comum import fim, gravar, ler
 from .medir import MEDIDAS, medir
+from .quadros import VAZIAS
 
 MAXIMO, MEDIDAS_MIN = 10, 3
 
@@ -13,7 +16,7 @@ def erros_das_regras(d):
         erros.append("nenhuma regra")
     if len(regras) > MAXIMO:
         erros.append(f"{len(regras)} regras; o teto é {MAXIMO}. Junte ou corte: se tudo é regra, nada é regra")
-    ids = [r.get("id") for r in regras]
+    ids = [str(r.get("id")).strip().upper() for r in regras]   # R1 e r1 são a mesma
     if len(set(ids)) != len(ids):
         erros.append("há regras com o mesmo id")
     com_medida = 0
@@ -22,6 +25,9 @@ def erros_das_regras(d):
         for c in ("regra", "por_que", "origem"):
             if not r.get(c):
                 erros.append(f"{q}: falta '{c}'")
+        txt = (r.get("regra") or "").lower()
+        if len(txt.split()) < 9 and any(v in txt for v in VAZIAS):
+            erros.append(f"{q}: \"{txt}\" diz como se sente, não o que fazer. Troque por algo que dê para reprovar olhando")
         conf = r.get("conferir") or {}
         if "medida" in conf:
             com_medida += 1
@@ -29,6 +35,11 @@ def erros_das_regras(d):
                 erros.append(f"{q}: medida desconhecida '{conf['medida']}' (veja: python3 -m kit medidas)")
             if conf.get("min") is None and conf.get("max") is None:
                 erros.append(f"{q}: a medida precisa de 'min' ou 'max'")
+            faixa = [x for x in (conf.get("min"), conf.get("max")) if x is not None]
+            if any(isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(x) for x in faixa):
+                erros.append(f"{q}: 'min' e 'max' têm de ser números")
+            elif len(faixa) == 2 and faixa[0] > faixa[1]:
+                erros.append(f"{q}: o mínimo ({faixa[0]}) está maior que o máximo ({faixa[1]})")
         elif not conf.get("olho"):
             erros.append(f"{q}: 'conferir' precisa de uma medida ou de uma pergunta em 'olho'")
     if regras and com_medida < MEDIDAS_MIN:
@@ -68,14 +79,42 @@ def testar(arquivo, video):
     return fim([f"{i} fora da faixa" for i, ok, _ in res if not ok], f"{len(res)} regras medidas dentro da faixa")
 
 
-def nota(arquivo, rid, comentario, nova):
-    """Um comentário seu REESCREVE uma regra. Não cria outra."""
+def nota(arquivo, rid, comentario, nova, minimo=None, maximo=None, reprovado=None, olho=None, barra=False):
+    """Um comentário seu REESCREVE uma regra. Não cria outra. Com `reprovado`, ela tem de barrar o vídeo que você rejeitou."""
     d = ler(arquivo)
     r = next((x for x in d["regras"] if x["id"] == rid), None)
     if not r:
         raise SystemExit(f"não existe a regra {rid}; as que existem: {', '.join(x['id'] for x in d['regras'])}")
-    d.setdefault("historico", []).append({"data": f"{date.today()}", "id": rid, "comentario": comentario, "antes": r["regra"], "depois": nova})
+    conf = dict(r.get("conferir") or {})
+    if minimo is not None or maximo is not None:
+        if "medida" not in conf:
+            raise SystemExit(f"{rid} é conferida no olho; --min e --max só servem para regra com medida")
+        conf.update({k: v for k, v in (("min", minimo), ("max", maximo)) if v is not None})
+    if olho:
+        if "medida" in conf:
+            raise SystemExit(f"{rid} é conferida por medida; --olho só serve para regra de olho")
+        conf["olho"] = olho
+    candidata = {**d, "regras": [{**x, "regra": nova, "conferir": conf} if x is r else x for x in d["regras"]]}
+    if novos := [e for e in erros_das_regras(candidata) if e not in erros_das_regras(d)]:
+        return fim(novos + ["nada foi gravado"], "")
+    if reprovado and not Path(reprovado).is_file():
+        raise SystemExit(f"não achei o vídeo rejeitado: {reprovado}")
+    if reprovado and "medida" in conf:
+        _, passou, texto = aplicar({"regras": [{**r, "conferir": conf}]}, medir(reprovado)["medidas"])[0]
+        if passou:
+            return fim([f"{rid} está frouxa: o vídeo que você rejeitou passa nela ({texto}). Aperte com --min ou --max. Nada foi gravado"], "")
+        print(f"{rid} barra o vídeo rejeitado: {texto}")
+    elif reprovado and not (barra and olho):
+        print(f"{rid} é de olho: o programa não confere sozinho. Assista a {reprovado} e responda: {conf.get('olho')}")
+        print("  Resposta não: a regra barra o vídeo. Rode de novo com --barra e com a pergunta da regra nova em --olho \"…?\".\n  Resposta sim: ela está frouxa. Mude a regra e a pergunta.")
+        print("NÃO CONFERIDO: nada foi gravado")
+        return 2
+    registro = {"data": f"{date.today()}", "id": rid, "comentario": comentario, "antes": r["regra"], "depois": nova}
+    if conf != (r.get("conferir") or {}):
+        registro["conferir_antes"], registro["conferir_depois"] = r["conferir"], conf
+        r["conferir"] = conf
+    d.setdefault("historico", []).append(registro)
     r["regra"] = nova
     gravar(arquivo, d)
-    print(f"{rid} reescrita. Continuam {len(d['regras'])} regras. Se ela tem medida, ajuste a faixa em 'conferir'.")
+    print(f"{rid} reescrita. Continuam {len(d['regras'])} regras. Se ela tem medida, confira a faixa (--min, --max).")
     return 0

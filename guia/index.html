@@ -362,7 +362,7 @@
 <li>comparar vídeos que deram certo com vídeos que falharam;</li>
 <li>escrever o porquê de cada imagem;</li>
 <li>guardar o estilo em até 10 regras;</li>
-<li>testar o seu vídeo com quem nunca o viu e com três revisores.</li>
+<li>testar o seu vídeo com uma IA que nunca o viu e com três revisores, também de IA.</li>
 </ul>
 <p class="mut">Você grava, escolhe e aprova. A IA estuda, planeja e monta.</p>
 <h2 style="margin-top:44px">O que é novo aqui</h2>
@@ -403,8 +403,8 @@
 </article>
 <article class="passo">
 <header><span class="n">2</span><h3>Pergunte o porquê de cada imagem</h3></header>
-<div class="quem"><span class="tag prog">O programa</span><p>Tira os quadros do vídeo e monta uma folha, em ordem.</p></div><div class="quem"><span class="tag ia">A IA</span><p>Escreve, em cada quadro, o que vê, por que está ali e o que se perde sem ele.</p></div>
-<p class="porque"><span>Por quê</span> "Chama atenção" serve para tudo e não ensina nada. O programa recusa essa resposta.</p>
+<div class="quem"><span class="tag prog">O programa</span><p>Tira os quadros do vídeo e monta uma folha, em ordem.</p></div><div class="quem"><span class="tag ia">A IA</span><p>Escreve, em cada quadro, o que vê, como se move, por que está ali e o que se perde sem ele. Depois mostra o que se repete entre os vídeos.</p></div>
+<p class="porque"><span>Por quê</span> "Chama atenção" serve para tudo e não ensina nada. O programa recusa essa resposta. E o que aparece em um vídeo só é daquele vídeo, não do estilo.</p>
 </article>
 <article class="passo">
 <header><span class="n">3</span><h3>Guarde o estilo em poucas regras</h3></header>
@@ -418,7 +418,7 @@
 </article>
 <article class="passo">
 <header><span class="n">5</span><h3>Teste só os 3 primeiros segundos</h3></header>
-<div class="quem"><span class="tag ia">A IA</span><p>Monta a abertura. Outra conversa, que não sabe nada do projeto, diz do que é o vídeo.</p></div>
+<div class="quem"><span class="tag ia">A IA</span><p>Faz primeiro uma imagem parada, depois a abertura. Outra conversa, que não sabe nada do projeto, diz do que é o vídeo.</p></div>
 <p class="porque"><span>Por quê</span> Quem fez o vídeo sempre entende. Se um estranho não entende, o resto não será visto.</p>
 </article>
 <article class="passo">
@@ -428,7 +428,7 @@
 </article>
 <article class="passo">
 <header><span class="n">7</span><h3>Assista e comente</h3></header>
-<div class="quem"><span class="tag">Você</span><p>Vê o vídeo e diz o que mudaria.</p></div><div class="quem"><span class="tag ia">A IA</span><p>Reescreve a regra ligada ao seu comentário.</p></div>
+<div class="quem"><span class="tag">Você</span><p>Vê o vídeo e diz o que mudaria.</p></div><div class="quem"><span class="tag ia">A IA</span><p>Reescreve a regra ligada ao seu comentário. Se o vídeo que você rejeitou ainda passa na regra nova, ela está frouxa.</p></div>
 <p class="porque"><span>Por quê</span> O próximo vídeo já começa com a correção, e a lista de regras não cresce.</p>
 </article>
 </div>
@@ -457,7 +457,7 @@
 <p class="num">Peça 2</p>
 <h3>O porquê</h3>
 <p class="bom">Cada quadro responde três perguntas simples.</p>
-<p>O que vejo? Por que está ali? O que se perde sem ele? O exemplo ao lado saiu do nosso Short mais visto da amostra: no meio dele entra um "porém" que muda o rumo da história.</p>
+<p>O que vejo? Por que está ali? O que se perde sem ele? Se a resposta da última for "nada", é enfeite e fica fora do seu vídeo. O exemplo ao lado saiu do nosso Short mais visto da amostra: no meio dele entra um "porém" que muda o rumo da história.</p>
 <p class="analogia">Como no dia a dia: criança que pergunta "por quê?" até o adulto achar a resposta de verdade.</p>
 <ul class="chips"><li>resposta vazia é recusada</li><li>resposta repetida também</li></ul>
 </div>
@@ -479,7 +479,7 @@
 <p class="num">Peça 4</p>
 <h3>As provas</h3>
 <p class="bom">Quem não fez o vídeo é quem julga.</p>
-<p>Primeiro, uma conversa nova vê só os 3 segundos iniciais e diz do que se trata. Depois, três revisores olham o vídeo inteiro. No nosso teste, o Codex fez dois papéis e o Claude fez um. Revisor que não respondeu não conta como "sim".</p>
+<p>Primeiro, uma conversa nova vê só os 3 segundos iniciais e diz do que se trata. Depois, três revisores olham o vídeo inteiro. No nosso teste, o Codex fez dois papéis e o Claude fez um. Revisor que não respondeu não conta como "sim". Eles veem quadros parados: o som e o movimento, quem confere é você. Se quiser, há um duelo extra: o seu vídeo e a referência, sem nome, e outra conversa escolhe o mais bem editado.</p>
 <p class="analogia">Como no dia a dia: pedir para alguém de fora ler a sua mensagem antes de mandar para o cliente.</p>
 <ul class="chips"><li>3 segundos</li><li>3 revisores</li><li>até 4 rodadas</li></ul>
 </div>
@@ -582,6 +582,7 @@
 <h2>Para começar, cole este pedido na sua IA</h2>
 <ol class="tres">
 <li><p>No computador, baixe o aplicativo do <a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex</a> (entra com a conta do ChatGPT) ou do <a href="https://claude.com/download" target="_blank" rel="noopener">Claude</a> (escolha a aba Code). Crie uma pasta vazia, por exemplo "meus-videos", e abra essa pasta dentro do aplicativo.</p></li>
+<li><p>Tenha três respostas prontas: o que você vai fazer e quanto tempo dura; quais vídeos têm o estilo que você quer; e de onde partir (roteiro, gravação ou só a ideia).</p></li>
 <li><p>Cole o pedido na conversa e envie. A IA lê o kit, explica o que vai fazer e espera o seu sim.</p></li>
 <li><p>Coloque os seus vídeos nas duas pastas que ela criar e responda às perguntas.</p></li>
 </ol>
@@ -598,6 +599,19 @@
 <div class="bloco"><h3>Quer só entender, sem instalar?</h3><p class="mut">Escolha um vídeo que prendeu você e responda, em três quadros: o que vejo, por que está ali e o que se perde sem ele. Isso já é metade do método.</p></div>
 <div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador: a IA baixa com o pedido acima. O repositório é <a href="https://github.com/inematds/estilo-viral" target="_blank" rel="noopener">github.com/inematds/estilo-viral</a>.</p></div>
 <div class="bloco"><h3>É técnico?</h3><p class="mut">Os comandos e os arquivos estão no <a href="https://github.com/inematds/estilo-viral/blob/main/README.md" target="_blank" rel="noopener">README</a>. Para montar do zero, veja o <a href="https://github.com/inematds/estilo-viral/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="etapas"><div class="wrap"><div class="col">
+<p class="kicker">Pedidos prontos</p>
+<h2>Um pedido para cada etapa</h2>
+<p class="sub">Depois do primeiro pedido, use estes quando chegar a hora. Troque o que está entre colchetes, selecione o texto e copie.</p>
+<div class="faq">
+<details><summary>Estudar o estilo</summary><p>Siga a skill do Estilo Viral. Os vídeos que deram certo estão em [pasta] e os que falharam em [pasta]. Não monte nada ainda. Compare os dois grupos, preencha a ficha de [2 ou mais vídeos] com o que se vê, como se move e por que funciona, e mostre o que se repete entre eles. Tire o que for enfeite. No fim, me dê até 10 regras, cada uma com um jeito de reprovar olhando, e espere o meu sim.</p></details>
+<details><summary>Fazer só a abertura</summary><p>Ainda não faça o vídeo inteiro. Meu vídeo é sobre [assunto em uma frase]. Seguindo as minhas regras, faça primeiro uma imagem parada da abertura, que uma criança de 10 anos entenda, e teste com uma conversa nova. Se ela não entender, mude a ideia, não o acabamento. Quando passar, faça só os 3 primeiros segundos e teste de novo. Diga o preço antes de qualquer coisa paga.</p></details>
+<details><summary>Montar o vídeo</summary><p>Use este roteiro: [roteiro]. Uma imagem diferente por frase, seguindo as minhas regras. Use o que eu filmei e gere só o que não dá para filmar, com o preço antes e o meu sim. Comece pela parte mais difícil e deixe as transições por último. Rode a conferência das regras e os três revisores, até 4 rodadas. Me mostre o que cada um disse e o que ficou sem conferir.</p></details>
+<details><summary>Guardar o estilo</summary><p>Gostei deste vídeo. Deixe a menor lista de regras que refaz este estilo, de preferência 7 ou menos, cada uma com um jeito de conferir. No próximo vídeo, leia essa lista antes de tudo.</p></details>
+<details><summary>Comentar depois de cada vídeo</summary><p>Uma mudança: [o que incomodou]. Reescreva uma regra só e prove que a regra nova barra a versão que eu não gostei.</p></details>
 </div>
 </div></div></section>
 

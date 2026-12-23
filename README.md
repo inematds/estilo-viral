@@ -53,12 +53,12 @@ Rode os comandos a partir da raiz deste repositório.
 | # | passo | comando | quem |
 |---|---|---|---|
 | 1 | Comparar os dois grupos (5 ou mais vídeos em cada) | `python3 -m kit comparar <pasta com deram-certo/ e falharam/>` | 🧠⚙️ |
-| 2 | Folha de quadros e ficha; escrever e conferir os porquês | `python3 -m kit ficha video.mp4 trabalho/ficha` → `python3 -m kit porques <ficha>.json` | ⚙️🤖 |
+| 2 | Folha de quadros e ficha; escrever e conferir os porquês | `python3 -m kit ficha referencia.mp4 trabalho/ficha` → `python3 -m kit porques <ficha>.json`; com 2 fichas ou mais, `python3 -m kit repeticao <fichas>` | ⚙️🤖 |
 | 3 | Escrever até 10 regras e aprovar | `python3 -m kit regras regras.json` | 🤖🧠 |
 | 4 | Roteiro vira plano, uma imagem por frase | `python3 -m kit plano roteiro.txt plano.json` → `python3 -m kit conferir-plano plano.json --regras regras.json` | 🤖🧠 |
-| 5 | Teste dos 3 primeiros segundos | `python3 -m kit gancho abertura.mp4 trabalho/gancho --assunto "o que o vídeo quer dizer"` | 🤖 |
+| 5 | Teste dos 3 primeiros segundos (antes, se quiser, só uma imagem parada: `abertura.png`) | `python3 -m kit gancho abertura.mp4 trabalho/gancho --assunto "o que o vídeo quer dizer"` | 🤖 |
 | 6 | Montar com as suas fotos, vídeos e voz; medir contra as regras; passar pelos três revisores | `python3 -m kit montar plano.json video.mp4 --vozes <pasta>` → `python3 -m kit testar regras.json video.mp4` → `python3 -m kit juri video.mp4 regras.json trabalho/juri` | 🤖⚙️ |
-| 7 | Assistir e comentar; o comentário reescreve a regra | `python3 -m kit nota regras.json R3 "<comentário>" "<regra nova>"` | 🧠⚙️ |
+| 7 | Assistir e comentar; o comentário reescreve a regra | `python3 -m kit nota regras.json R3 "<comentário>" "<regra nova>" --reprovado video.mp4` | 🧠⚙️ |
 
 Saídas: `0` aprovado · `1` reprovado · `2` a IA não respondeu (não vale como aprovação) · `3` chegou ao teto de 4 rodadas.
 
@@ -66,6 +66,12 @@ Saídas: `0` aprovado · `1` reprovado · `2` a IA não respondeu (não vale com
   `--motores` no `juri` (ordem: clareza, ritmo, estilo).
 - **Montar:** cada cena do plano aponta um `arquivo` (foto ou vídeo), um `texto` para a tela e, em vídeo, o `inicio`. As vozes são
   `1.wav`, `2.wav`… (ou `.m4a`), uma por frase. Sem `--vozes`, sai uma prévia muda.
+- **O que se repete é estilo:** `repeticao` separa os momentos que aparecem em 2 vídeos ou mais dos que são de um vídeo só.
+- **Regra que barra de verdade:** com `--reprovado`, o `nota` mede o vídeo que você rejeitou. Se ele passa na regra nova, ela está frouxa e não é
+  gravada; aperte com `--min` e `--max`. Em regra de olho, você assiste e confirma com `--barra` e a pergunta nova em `--olho`.
+- **Duelo cego (extra):** `python3 -m kit duelo video.mp4 referencia.mp4 trabalho/duelo` mostra os dois vídeos sem nome e em ordem
+  sorteada. Empate não vale como vitória, e o resultado não entra na conta dos três revisores.
+- **O que os revisores não veem:** eles olham quadros parados. Som e movimento saem como "não conferidos": assista com o som ligado.
 - **Trocar o modelo:** `ESTILO_CODEX_MODELO` e `ESTILO_CLAUDE_MODELO`. Sem elas, vale o padrão do programa.
 - **Assinatura, não API:** o kit tira as chaves de API do ambiente antes de chamar o `codex` e o `claude`.
 - `python3 -m kit medidas` lista as 13 medidas que uma regra pode usar.
@@ -84,6 +90,12 @@ Saídas: `0` aprovado · `1` reprovado · `2` a IA não respondeu (não vale com
   tela, exemplo abstrato), mas no fim uma contradisse a outra: a rodada 2 pediu um número por vez e a 4 pediu os dois juntos.
   Por isso o teto existe: dali em diante quem decide é uma pessoa. A versão publicada é a da 4ª rodada ([votos](exemplo/revisao/))
 - **Para refazer o vídeo:** `python3 exemplo/montar.py exemplo/imagens exemplo/voz trabalho/exemplo.mp4`
+
+## O que mudou
+
+- **1.1.0 (23/12/2026):** ficha com "como se move" e teste de tirar; `repeticao`; `duelo`; `nota --reprovado`; `gancho` aceita imagem parada; o revisor
+  de estilo confere regra por regra; pedidos prontos por etapa no [PLAYBOOK](PLAYBOOK.md). As fichas e regras da 1.0 continuam valendo. O exemplo é da 1.0.
+- **1.0.0 (23/12/2026):** primeira versão.
 
 ## Kits que combinam
 

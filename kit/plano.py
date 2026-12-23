@@ -1,4 +1,4 @@
-"""Passo 5: do roteiro ao plano. Cada frase ganha a sua imagem, e entre duas imagens há uma transição."""
+"""Passo 4: do roteiro ao plano. Cada frase ganha a sua imagem, e entre duas imagens há uma transição."""
 import re
 from pathlib import Path
 
@@ -24,7 +24,7 @@ def criar(roteiro, saida):
 
 
 def conferir(arquivo, regras=None):
-    cenas, erros, vistas = ler(arquivo).get("cenas", []), [], {}
+    cenas, erros, vistas, motivos = ler(arquivo).get("cenas", []), [], {}, {}
     ids = {r["id"] for r in ler(regras)["regras"]} if regras else None
     if not cenas:
         erros.append("o plano não tem cenas")
@@ -39,6 +39,10 @@ def conferir(arquivo, regras=None):
         if img and img in vistas:
             erros.append(f"{n}: repete a imagem da {vistas[img]}")
         vistas.setdefault(img, n)
+        motivo = (c.get("por_que") or "").lower().strip()
+        if motivo and motivo in motivos:
+            print(f"  AVISO {n}: mesmo motivo da {motivos[motivo]}. Duas imagens com a mesma função são repetição: junte ou troque uma")
+        motivos.setdefault(motivo, n)
         if ids is not None and c.get("regra") not in ids:
             erros.append(f"{n}: a regra '{c.get('regra')}' não existe nas regras do estilo")
         if len((c.get("fala") or "").split()) > 22:

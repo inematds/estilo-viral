@@ -1,4 +1,4 @@
-"""Passo 2: o que separa os vídeos que deram certo dos que falharam? Pista, nunca prova."""
+"""Passo 1: o que separa os vídeos que deram certo dos que falharam? Pista, nunca prova."""
 from pathlib import Path
 from statistics import median
 

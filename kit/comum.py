@@ -71,6 +71,14 @@ def extrai_json(texto):
     return achado
 
 
+def voto_isento(v):
+    """Só vale quem disse, com todas as letras, que não conhecia o trabalho. Sem resposta não é 'não'."""
+    if v.get("conhecia") is True:
+        raise ValueError("já conhecia o trabalho; o voto não conta")
+    if v.get("conhecia") is not False:
+        raise ValueError("não disse se já conhecia o trabalho; o voto não conta")
+
+
 def motores_prontos():
     """As IAs que responderam no `kit pronto` (sem ele, as instaladas). Com uma só, o kit inteiro roda nela."""
     achados = [m for m in ("codex", "claude") if shutil.which(m)]

@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from kit import comparar, comum, gancho, juri, montar, plano, pronto, quadros, regras
+from kit import comparar, comum, duelo, gancho, juri, montar, plano, pronto, quadros, regras
 from kit.__main__ import main
 from kit.medir import MEDIDAS, medir
 
@@ -39,6 +39,9 @@ REGRAS = {"estilo": "t", "regras": [
     {"id": "R2", "regra": "nada parado", "por_que": "tela parada solta o dedo", "origem": "comparação", "conferir": {"medida": "maior_parado_s", "max": 2}},
     {"id": "R3", "regra": "som logo", "por_que": "silêncio parece erro", "origem": "ficha", "conferir": {"medida": "som_comeca_s", "max": 0.3}},
     {"id": "R4", "regra": "manchete diz o assunto", "por_que": "quem não entende sai", "origem": "ficha", "conferir": {"olho": "dá para entender sem som?"}}]}
+
+SIM = json.dumps({"aprova": True, "do_que_e": "cores", "so_imagens": True, "conhecia": False, "nota": 9, "defeitos": [], "regras": {f"R{i}": "passa" for i in range(1, 5)}}, ensure_ascii=False)
+NAO = SIM.replace('"aprova": true', '"aprova": false')
 
 
 class Base(unittest.TestCase):
@@ -129,7 +132,74 @@ class Porques(Base):
         self.assertIn("igual ao de", quieto(quadros.conferir, self.grava("i.json", {"itens": [self.BOM, {**self.BOM, "tempo_s": 2}]}))[1])
 
 
+    def test_enfeite_sai_do_plano_sem_reprovar(self):
+        enfeite = {"tempo_s": 2, "parte": "transição", "o_que_vejo": "faíscas voando sobre a tela", "o_que_perde_sem": "Nada."}
+        r, txt = quieto(quadros.conferir, self.grava("e.json", {"itens": [self.BOM, enfeite]}))
+        self.assertEqual(r, 0)
+        self.assertIn("faíscas", txt)
+        self.assertEqual(quieto(quadros.conferir, self.grava("e2.json", {"itens": [enfeite]}))[0], 1)
+
+    def test_como_se_move_so_e_cobrado_na_ficha_nova(self):
+        self.assertEqual(quieto(quadros.conferir, self.grava("m.json", {"itens": [{**self.BOM, "como_se_move": ""}]}))[0], 1)
+        self.assertEqual(quieto(quadros.conferir, self.grava("m.json", {"itens": [{**self.BOM, "como_se_move": "entra por baixo em meio segundo"}]}))[0], 0)
+
+    def test_repeticao_separa_estilo_de_um_video_so(self):
+        a = self.grava("ra.json", {"video": "a.mp4", "itens": [{**self.BOM, "momento": "Virada"}, {**self.BOM, "momento": "receita", "por_que_esta_ali": "mostra o preparo que a manchete prometeu"}]})
+        b = self.grava("rb.json", {"video": "b.mp4", "itens": [{**self.BOM, "momento": "virada "}]})
+        r, txt = quieto(quadros.repeticao, [a, b])
+        self.assertEqual(r, 0)
+        self.assertIn("virada (2 de 2 vídeos)", txt)
+        self.assertIn("receita (só em a.mp4)", txt)
+        self.assertEqual(quieto(quadros.repeticao, [a])[0], 1)
+        self.assertEqual(quieto(quadros.repeticao, [a, a])[0], 1)   # o mesmo vídeo duas vezes não é repetição
+        x, y = (self.grava(f"r{i}.json", {"video": "video.mp4", "id": i, "itens": [{**self.BOM, "momento": "virada"}]}) for i in "xy")
+        self.assertEqual(quieto(quadros.repeticao, [x, y])[0], 0)   # mesmo nome, conteúdo diferente
+        vazia = self.grava("rv.json", {"video": "v.mp4", "itens": [{"momento": "virada", "o_que_perde_sem": ""}]})
+        self.assertEqual(quieto(quadros.repeticao, [b, vazia])[0], 1)
+
+    def test_ficha_nao_se_mistura_com_a_de_outro_video_do_mesmo_nome(self):
+        (self.d / "outra").mkdir(exist_ok=True)
+        (self.d / "outra/rapido.mp4").write_bytes(self.lento.read_bytes())
+        quieto(quadros.ficha, self.rapido, self.d / "fm")
+        with self.assertRaises(SystemExit):
+            quieto(quadros.ficha, self.d / "outra/rapido.mp4", self.d / "fm")
+        self.grava("fv/rapido-porques.json", {"video": "rapido.mp4", "itens": []})   # ficha da 1.0, sem id
+        with self.assertRaises(SystemExit):
+            quieto(quadros.ficha, self.rapido, self.d / "fv")
+
+    def test_exemplo_da_versao_1_continua_valendo(self):
+        ex = Path(__file__).parent.parent / "exemplo"
+        self.assertEqual(quieto(quadros.conferir, ex / "porques.json")[0], 0)
+        self.assertEqual(quieto(regras.conferir, ex / "regras.json")[0], 0)
+
+
 class Regras(Base):
+    def test_regra_que_so_diz_como_se_sente(self):
+        d = {"regras": [{**REGRAS["regras"][0], "regra": "visual premium e moderno"}]}
+        self.assertTrue(any("como se sente" in e for e in regras.erros_das_regras(d)))
+
+    def test_nota_recusa_regra_frouxa(self):
+        f = self.grava("fr.json", REGRAS)
+        antes = f.read_text()
+        self.assertEqual(quieto(regras.nota, f, "R1", "ficou corrido", "troca mais calma", reprovado=self.rapido)[0], 1)
+        self.assertEqual(f.read_text(), antes)   # frouxa não é gravada
+        self.assertEqual(quieto(main, ["nota", str(f), "R1", "ficou corrido", "troca mais calma", "--min", "10", "--max", "40", "--reprovado", str(self.rapido)])[0], 0)
+        d = json.loads(f.read_text())
+        self.assertEqual((d["regras"][0]["conferir"]["max"], d["historico"][0]["conferir_antes"]["min"]), (40, 30))
+        antes = f.read_text()
+        self.assertEqual(quieto(regras.nota, f, "R4", "x", "y", reprovado=self.rapido)[0], 2)
+        self.assertEqual(quieto(regras.nota, f, "R4", "x", "y", reprovado=self.rapido, barra=True)[0], 2)   # falta a pergunta nova
+        self.assertEqual(quieto(regras.nota, f, "R4", "x", "visual premium")[0], 1)
+        self.assertEqual(quieto(regras.nota, f, "R1", "x", "y", minimo=float("nan"))[0], 1)
+        self.assertEqual(quieto(regras.nota, f, "R1", "x", "y", minimo=50, maximo=20)[0], 1)
+        with self.assertRaises(SystemExit):
+            regras.nota(f, "R4", "x", "y", reprovado=self.d / "nao-existe.mp4", barra=True)
+        self.assertEqual(f.read_text(), antes)   # nenhum desses casos grava
+        self.assertEqual(quieto(regras.nota, f, "R4", "x", "y", reprovado=self.rapido, olho="tem número?", barra=True)[0], 0)
+        self.assertEqual(json.loads(f.read_text())["regras"][3]["conferir"]["olho"], "tem número?")
+        with self.assertRaises(SystemExit):
+            regras.nota(f, "R4", "x", "y", minimo=1)
+
     def test_aprova_e_mede(self):
         f = self.grava("regras.json", REGRAS)
         self.assertEqual(quieto(regras.conferir, f)[0], 0)
@@ -139,6 +209,7 @@ class Regras(Base):
     def test_teto_de_regras_e_falta_de_porque(self):
         muitas = {"regras": [{**REGRAS["regras"][0], "id": f"R{i}"} for i in range(11)]}
         self.assertTrue(any("teto" in e for e in regras.erros_das_regras(muitas)))
+        self.assertTrue(any("mesmo id" in e for e in regras.erros_das_regras({"regras": [REGRAS["regras"][0], {**REGRAS["regras"][1], "id": "r1"}]})))
         sem = {"regras": [{**r, "por_que": ""} for r in REGRAS["regras"]]}
         self.assertTrue(any("por_que" in e for e in regras.erros_das_regras(sem)))
 
@@ -218,12 +289,68 @@ class ComIA(Base):
                 self.assertEqual(quieto(gancho.testar, self.rapido, self.d / "g", "cores")[0], saida)
                 self.assertNotIn("cores", m.call_args_list[0].args[1])   # o leitor nunca recebe o assunto
 
+    def test_gancho_aceita_imagem_parada(self):
+        foto = self.d / "abertura.png"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(self.rapido), "-frames:v", "1", str(foto)], check=True)
+        with mock.patch.object(gancho, "perguntar", side_effect=["é sobre cores", '{"entendeu": true}']) as m:
+            self.assertEqual(quieto(gancho.testar, foto, self.d / "gi", "cores")[0], 0)
+        self.assertIn("primeira imagem", m.call_args_list[0].args[1])
+        self.assertFalse((self.d / "gi/gancho.mp4").exists())
+
+    def test_quem_ja_conhecia_nao_vota(self):
+        f = self.grava("co.json", REGRAS)
+        with mock.patch.object(juri, "perguntar", return_value='{"aprova": true, "conhecia": true}'):
+            self.assertEqual(quieto(juri.rodar_juri, self.rapido, f, self.d / "jc")[0], 2)
+
+    def test_estilo_confere_regra_por_regra(self):
+        v = juri.ler_voto("estilo", "codex", {"aprova": True, "conhecia": False, "nota": 8, "defeitos": [], "regras": {"r1": "passa", "R2": "Falha", "R3": "não conferido"}}, ["R1", "R2", "R3"])
+        self.assertEqual((v["aprova"], v["regras"]["R3"], v.get("falhou")), (False, "não conferido", None))
+        sim = {"aprova": True, "conhecia": False, "nota": 8, "defeitos": [], "regras": {"R1": "passa"}}
+        self.assertTrue(juri.ler_voto("estilo", "codex", sim, ["R1"])["aprova"])
+        for ruim in ({"regras": None}, {"regras": {"R1": "não conferido"}}, {"conhecia": "true"}, {"aprova": "sim"}, {"nota": None}, {"defeitos": ["feio"]}, {"regras": {"R1": "falha", "r1": "passa"}}):
+            self.assertIn("falhou", juri.ler_voto("estilo", "codex", {**sim, **ruim}, ["R1"]))
+        self.assertIn("falhou", juri.ler_voto("estilo", "codex", sim, ["R1", "R2"]))
+        self.assertIn("falhou", juri.ler_voto("clareza", "codex", sim, ["R1"]))
+
+    def test_imagens_sozinhas_e_pergunta_nao_reprovacao(self):
+        f = self.grava("si.json", REGRAS)
+        with mock.patch.object(juri, "perguntar", return_value=SIM.replace('"so_imagens": true', '"so_imagens": false')):
+            r, txt = quieto(juri.rodar_juri, self.rapido, f, self.d / "si")
+        self.assertEqual(r, 0)
+        self.assertIn("não contam a história sozinhas", txt)
+        self.assertIn("Som e movimento: NÃO CONFERIDOS", txt)
+
+    def test_mesmo_nao_duas_vezes_pede_outro_metodo(self):
+        f = self.grava("mm.json", REGRAS)
+        with mock.patch.object(juri, "perguntar", return_value=NAO.replace('"R4": "passa"', '"R4": "falha"')):
+            self.assertNotIn("mude o jeito", quieto(juri.rodar_juri, self.rapido, f, self.d / "mm")[1])
+            txt = quieto(juri.rodar_juri, self.rapido, f, self.d / "mm")[1]
+        self.assertIn("mude o jeito", txt)
+        self.assertIn("R4 falhou nas duas", txt)
+
+    def test_duelo_e_cego(self):
+        for letra, melhor, saida in (("A", "A", 0), ("B", "A", 1), ("B", "B", 0), ("A", "empate", 1)):
+            with mock.patch.object(duelo, "perguntar", return_value=json.dumps({"melhor": melhor, "conhecia": False})) as m:
+                self.assertEqual(quieto(duelo.rodar_duelo, self.rapido, self.lento, self.d / "du", "codex", lambda _: letra)[0], saida)
+            pedido = m.call_args.args[1]
+            self.assertFalse(any(x in pedido for x in ("rapido", "lento", "referência", "seu vídeo")))
+        for ruim in ('{"melhor": "A", "conhecia": true}', '{"melhor": "A"}', '{"melhor": "A", "conhecia": "true"}', '{"melhor": "os dois", "conhecia": false}'):
+            with mock.patch.object(duelo, "perguntar", return_value=ruim):
+                self.assertEqual(quieto(duelo.rodar_duelo, self.rapido, self.lento, self.d / "du2", "codex")[0], 2)
+
+    def test_gancho_juiz_mudo_e_abertura_curta(self):
+        with mock.patch.object(gancho, "perguntar", side_effect=["é sobre cores", "{}"]):
+            self.assertEqual(quieto(gancho.testar, self.rapido, self.d / "gm", "cores", "codex")[0], 2)
+        curta = video(self.d / "curta.mp4", ["red"], 1.5)
+        with self.assertRaises(SystemExit):
+            quieto(gancho.testar, curta, self.d / "gc", "cores", "codex")
+
     def test_gancho_sem_ia_nao_aprova(self):
         with mock.patch.object(gancho, "perguntar", side_effect=RuntimeError("sem login")):
             self.assertEqual(quieto(gancho.testar, self.rapido, self.d / "g2", "cores")[0], 2)
 
     def test_juri_precisa_dos_tres(self):
-        f, sim, nao = self.grava("j.json", REGRAS), '{"aprova": true, "nota": 9, "defeitos": []}', '{"aprova": false, "nota": 4, "defeitos": []}'
+        f, sim, nao = self.grava("j.json", REGRAS), SIM, NAO
         with mock.patch.object(juri, "perguntar", return_value=sim):
             self.assertEqual(quieto(juri.rodar_juri, self.rapido, f, self.d / "j1")[0], 0)
         with mock.patch.object(juri, "perguntar", side_effect=[sim, nao, sim]):
@@ -234,7 +361,7 @@ class ComIA(Base):
     def test_uma_ia_so_faz_os_tres_papeis(self):
         f = self.grava("u.json", REGRAS)
         with mock.patch.object(comum, "IAS", self.d / "nada.json"), mock.patch.object(comum.shutil, "which", side_effect=lambda p: "/x" if p in ("claude", "ffmpeg", "ffprobe") else None), \
-                mock.patch.object(juri, "perguntar", return_value='{"aprova": true, "nota": 9}') as m:
+                mock.patch.object(juri, "perguntar", return_value=SIM) as m:
             self.assertEqual(quieto(juri.rodar_juri, self.rapido, f, self.d / "ju")[0], 0)
         self.assertEqual([c.args[0] for c in m.call_args_list], ["claude"] * 3)
 
