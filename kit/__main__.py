@@ -2,7 +2,7 @@
 import argparse
 import sys
 
-from . import comparar, gancho, juri, plano, quadros, regras
+from . import comparar, gancho, juri, montar, plano, quadros, regras
 from .medir import MEDIDAS, medir
 
 
@@ -26,11 +26,14 @@ def main(argv=None):
     c("nota", "seu comentário reescreve uma regra", "regras", "id", "comentario", "nova")
     c("plano", "roteiro.txt vira plano.json, uma imagem por frase", "roteiro", "saida")
     c("conferir-plano", "confere o plano", "plano").add_argument("--regras")
+    m = c("montar", "monta o vídeo vertical com o plano e os seus arquivos", "plano", "saida")
+    m.add_argument("--vozes", help="pasta com 1.wav, 2.wav… (uma gravação por frase)")
+    m.add_argument("--fonte", help="nome de uma fonte instalada, ex.: Arial Black")
     g = c("gancho", "teste dos 3 segundos", "video", "pasta")
     g.add_argument("--assunto", help="o que o vídeo quer dizer (sem ele, só prepara os arquivos)")
-    g.add_argument("--leitor", default="codex", choices=["codex", "claude"])
+    g.add_argument("--leitor", choices=["codex", "claude"], help="padrão: a IA que estiver instalada")
     j = c("juri", "três revisores até concordarem", "video", "regras", "pasta")
-    j.add_argument("--motores", default="codex,claude,codex", help="quem faz clareza,ritmo,estilo")
+    j.add_argument("--motores", help="quem faz clareza,ritmo,estilo; padrão: as IAs instaladas")
     a = p.parse_args(argv)
 
     if a.cmd == "medidas":
@@ -60,13 +63,15 @@ def main(argv=None):
         return plano.criar(a.roteiro, a.saida)
     if a.cmd == "conferir-plano":
         return plano.conferir(a.plano, a.regras)
+    if a.cmd == "montar":
+        return montar.montar(a.plano, a.saida, a.vozes, a.fonte)
     if a.cmd == "gancho":
         if a.assunto:
             return gancho.testar(a.video, a.pasta, a.assunto, a.leitor)
         gancho.preparar(a.video, a.pasta)
         return 0
-    motores = a.motores.split(",")
-    if len(motores) != 3:
+    motores = a.motores.split(",") if a.motores else None
+    if motores and len(motores) != 3:
         p.error("--motores precisa de três nomes, ex.: codex,claude,codex")
     return juri.rodar_juri(a.video, a.regras, a.pasta, motores)
 

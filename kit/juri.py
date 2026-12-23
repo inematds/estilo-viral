@@ -3,7 +3,7 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from .comum import extrai_json, gravar, ler, perguntar
+from .comum import extrai_json, gravar, ler, motores_prontos, perguntar
 from .medir import medir
 from .quadros import folha, tempos_do_video
 from .regras import aplicar
@@ -26,7 +26,10 @@ def veredito(votos):
     return len(votos) == len(PAPEIS) and all(v.get("aprova") is True and not v.get("falhou") for v in votos.values())
 
 
-def rodar_juri(video, regras_arq, pasta, motores=("codex", "claude", "codex")):
+def rodar_juri(video, regras_arq, pasta, motores=None):
+    if not motores:   # duas IAs: mistura; uma só: três conversas separadas nela
+        prontos = motores_prontos()
+        motores = (prontos[0], prontos[-1], prontos[0])
     p = Path(pasta)
     n = len(list(p.glob("rodada-*.json"))) + 1
     if n > TETO:

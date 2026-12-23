@@ -37,6 +37,7 @@ kit/comparar.py    deram certo × falharam, com "não separa" quando não separa
 kit/quadros.py     folha de quadros e ficha dos porquês
 kit/regras.py      até 10 regras, cada uma com porquê e conferência
 kit/plano.py       roteiro → uma imagem por frase
+kit/montar.py      plano + fotos, vídeos e voz → vídeo vertical
 kit/gancho.py      teste dos 3 segundos
 kit/juri.py        três revisores, teto de 4 rodadas
 kit/comum.py       ffmpeg, JSON e a chamada da IA pela assinatura
@@ -104,15 +105,19 @@ Diga o que gastaria crédito de algum serviço. Não gere nada antes do meu sim.
 Conferência: `python3 -m kit conferir-plano trabalho/plano.json --regras trabalho/regras.json` → `APROVADO`.
 
 ### Passo 6: a abertura 🤖
-Monte só os primeiros segundos. Para ver como se monta em código, leia `exemplo/montar.py`.
+Crie `trabalho/abertura.json` só com a primeira cena do plano. Nela, `arquivo` é a sua foto ou o seu vídeo (caminho a partir de `trabalho/`)
+e `texto` é a manchete.
 ```bash
+python3 -m kit montar trabalho/abertura.json trabalho/abertura.mp4
 python3 -m kit gancho trabalho/abertura.mp4 trabalho/gancho --assunto "o que o vídeo quer dizer, em uma frase"
 ```
 Conferência: `APROVADO: entendeu do que se trata`. O leitor não recebe o assunto; só o juiz recebe, depois. Sem IA à mão, o mesmo comando
 sem `--assunto` prepara a imagem e a pergunta para você colar em uma conversa nova.
 
-### Passo 7: montar e revisar 🤖⚙️
+### Passo 7: montar e revisar 🧠🤖⚙️
+Preencha `arquivo` e `texto` em todas as cenas. Grave uma fala por frase em `trabalho/voz/` (`1.wav`, `2.wav`…, ou `.m4a` do celular).
 ```bash
+python3 -m kit montar trabalho/plano.json trabalho/video.mp4 --vozes trabalho/voz
 python3 -m kit testar trabalho/regras.json trabalho/video.mp4
 python3 -m kit juri trabalho/video.mp4 trabalho/regras.json trabalho/juri
 ```
@@ -137,11 +142,13 @@ Não há nada agendado: o processo depende do seu sim em três pontos. O histór
 | O conserto de um defeito quebrou outra regra (a abertura passou a trocar demais) | rode `testar` depois de cada conserto, antes de chamar os revisores |
 | Um revisor pediu uma tela que já estava no vídeo: a folha de quadros tinha pulado essa tela | corrigido: a folha não deixa mais buraco. Abra `rodada-N.jpg` e veja o que eles viram |
 | Os revisores se contradisseram (um número por vez × os dois juntos) | é sinal de que acabou o que era defeito e começou o gosto: decida você |
+| A manchete saiu sem a última letra ("NÃO PARA N"): o `drawtext` do ffmpeg 6.1 perde uma letra por acento | corrigido: o texto agora é desenhado pelo motor de legendas do ffmpeg. Sempre olhe o vídeo, não só a mensagem de sucesso |
 | `NÃO TESTADO` ou `INCOMPLETO` | a IA não respondeu (login, limite de uso). Isso não é aprovação: rode de novo ou troque o motor |
 | `PARE: já foram 4 rodadas` | mude o plano ou as regras e comece em uma pasta nova |
 
 ## 7. Próximos passos
 
+- Gráficos animados: veja como `exemplo/montar.py` desenha números, barras e cartões.
 - Guarde um arquivo de regras por estilo e misture duas referências, para o resultado ser seu.
 - Use as mesmas perguntas para capa e título: por que a pessoa clicou?
 - Troque o montador: o plano serve para qualquer editor.

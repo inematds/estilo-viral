@@ -17,8 +17,8 @@ def precisa(*programas):
             sys.exit(f"falta o {p}. Instale e rode de novo.")
 
 
-def rodar(cmd, binario=False):
-    r = subprocess.run([str(c) for c in cmd], capture_output=True)
+def rodar(cmd, binario=False, pasta=None):
+    r = subprocess.run([str(c) for c in cmd], capture_output=True, cwd=pasta)
     if r.returncode:
         sys.exit(f"comando falhou: {' '.join(map(str, cmd))[:300]}\n{r.stderr.decode(errors='replace')[-1200:]}")
     return r.stdout if binario else (r.stdout + r.stderr).decode(errors="replace")
@@ -68,6 +68,14 @@ def extrai_json(texto):
     if not isinstance(achado, dict):
         raise ValueError("a IA não devolveu JSON: " + texto[-300:])
     return achado
+
+
+def motores_prontos():
+    """As IAs instaladas nesta máquina, Codex primeiro. Com uma só, o kit inteiro roda nela."""
+    achados = [m for m in ("codex", "claude") if shutil.which(m)]
+    if not achados:
+        sys.exit("não achei o codex nem o claude. Instale um deles e entre com a sua assinatura.")
+    return achados
 
 
 def perguntar(motor, pedido, imagens=(), limite=420):

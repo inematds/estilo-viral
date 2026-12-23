@@ -27,7 +27,7 @@ Copie o motivo e a estrutura, nunca a cena, a marca ou o rosto de outra pessoa. 
 
 - Que o vídeo vai viralizar. Assunto, título, dia e sorte pesam muito.
 - Baixar vídeo de outra pessoa. Você entrega arquivos que pode usar, e eles ficam fora do repositório (`trabalho/`).
-- Filmar ou gerar cenas. O plano diz o que falta. Geradores de vídeo pagos **não foram testados** neste kit.
+- Filmar ou gerar cenas. O kit monta com as fotos, os vídeos e a voz que você entregar. O plano diz o que falta. Geradores de vídeo pagos **não foram testados** neste kit.
 
 ---
 
@@ -56,12 +56,15 @@ Rode os comandos a partir da raiz deste repositório.
 | 3 | Escrever até 10 regras e aprovar | `python3 -m kit regras regras.json` | 🤖🧠 |
 | 4 | Roteiro vira plano, uma imagem por frase | `python3 -m kit plano roteiro.txt plano.json` → `python3 -m kit conferir-plano plano.json --regras regras.json` | 🤖🧠 |
 | 5 | Teste dos 3 primeiros segundos | `python3 -m kit gancho abertura.mp4 trabalho/gancho --assunto "o que o vídeo quer dizer"` | 🤖 |
-| 6 | Montar, medir contra as regras e passar pelos três revisores | `python3 -m kit testar regras.json video.mp4` → `python3 -m kit juri video.mp4 regras.json trabalho/juri` | 🤖⚙️ |
+| 6 | Montar com as suas fotos, vídeos e voz; medir contra as regras; passar pelos três revisores | `python3 -m kit montar plano.json video.mp4 --vozes <pasta>` → `python3 -m kit testar regras.json video.mp4` → `python3 -m kit juri video.mp4 regras.json trabalho/juri` | 🤖⚙️ |
 | 7 | Assistir e comentar; o comentário reescreve a regra | `python3 -m kit nota regras.json R3 "<comentário>" "<regra nova>"` | 🧠⚙️ |
 
 Saídas: `0` aprovado · `1` reprovado · `2` a IA não respondeu (não vale como aprovação) · `3` chegou ao teto de 4 rodadas.
 
-- **Só tem uma das IAs?** `--leitor claude` no `gancho` e `--motores claude,claude,claude` no `juri` (ordem: clareza, ritmo, estilo).
+- **Só tem uma das IAs?** O kit percebe e faz tudo com ela, em conversas separadas. Para escolher: `--leitor` no `gancho` e
+  `--motores` no `juri` (ordem: clareza, ritmo, estilo).
+- **Montar:** cada cena do plano aponta um `arquivo` (foto ou vídeo), um `texto` para a tela e, em vídeo, o `inicio`. As vozes são
+  `1.wav`, `2.wav`… (ou `.m4a`), uma por frase. Sem `--vozes`, sai uma prévia muda.
 - **Trocar o modelo:** `ESTILO_CODEX_MODELO` e `ESTILO_CLAUDE_MODELO`. Sem elas, vale o padrão do programa.
 - **Assinatura, não API:** o kit tira as chaves de API do ambiente antes de chamar o `codex` e o `claude`.
 - `python3 -m kit medidas` lista as 13 medidas que uma regra pode usar.
@@ -74,7 +77,7 @@ Saídas: `0` aprovado · `1` reprovado · `2` a IA não respondeu (não vale com
 - **Estilo:** o do Short mais visto da amostra, em [11 quadros com porquê](exemplo/porques.json) e [8 regras](exemplo/regras.json).
 - **Vídeo novo no estilo:** [roteiro](exemplo/roteiro.txt), [plano](exemplo/plano.json) e [resultado](guia/assets/exemplo.mp4),
   montado em código por `exemplo/montar.py`, com imagens do Codex e voz local.
-- **3 primeiros segundos:** o Codex e o Claude, em conversas novas, entenderam do que se trata nas quatro versões.
+- **3 primeiros segundos:** o Codex e o Claude, em conversas novas, entenderam do que se trata nas quatro versões ([respostas](exemplo/revisao/)).
 - **Três revisores:** foram as 4 rodadas do teto, **sem unanimidade**. O de ritmo (Claude) disse sim em todas; o de clareza e o de
   estilo (Codex) disseram não em todas, com notas entre 6 e 7,5. As críticas melhoraram o vídeo (celulares vazios, número demais na
   tela, exemplo abstrato), mas no fim uma contradisse a outra: a rodada 2 pediu um número por vez e a 4 pediu os dois juntos.

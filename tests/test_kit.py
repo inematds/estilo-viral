@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from kit import comparar, comum, gancho, juri, plano, quadros, regras
+from kit import comparar, comum, gancho, juri, montar, plano, quadros, regras
 from kit.__main__ import main
 from kit.medir import MEDIDAS, medir
 
@@ -172,6 +172,43 @@ class Plano(Base):
         self.assertIn("'R9' não existe", saida)
 
 
+class Montar(Base):
+    def setUp(self):
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(self.rapido), "-frames:v", "1", str(self.d / "foto.png")], check=True)
+        for n in (1, 2):
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=f=300:d=1.2", str(self.d / f"{n}.wav")], check=True)
+        self.p = self.grava("montar.json", {"cenas": [
+            {"n": 1, "fala": "Olha: 100% do 'teste'.", "arquivo": "foto.png", "texto": "Você viu? Preço: 50%"},
+            {"n": 2, "fala": "Agora um vídeo.", "arquivo": "rapido.mp4", "inicio": 1}]})
+
+    def test_foto_e_video_com_voz(self):
+        s = self.d / "final.mp4"
+        self.assertEqual(quieto(montar.montar, self.p, s, self.d)[0], 0)
+        m = medir(s)["medidas"]
+        self.assertAlmostEqual(m["duracao_s"], 2.9, delta=.25)
+        self.assertGreater(m["volume_lufs"], -20)
+        self.assertIn("1080,1920", comum.rodar(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height", "-of", "csv=p=0", s]))
+
+    def test_acento_nao_come_letra(self):
+        """O drawtext do ffmpeg 6.1 perdia uma letra por acento: "NÃO PARA NA" saía "NÃO PARA N"."""
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=black:s=270x480", "-frames:v", "1", str(self.d / "preto.png")], check=True)
+        largura = {}
+        for t in ("ÃÃÃÃ OO", "AAAA OO"):
+            p = self.grava("ac.json", {"cenas": [{"n": 1, "fala": "", "arquivo": "preto.png", "texto": t}]})
+            quieto(montar.montar, p, self.d / "ac.mp4")
+            q = comum.rodar(["ffmpeg", "-v", "error", "-i", self.d / "ac.mp4", "-frames:v", "1", "-vf", "scale=270:480", "-pix_fmt", "gray", "-f", "rawvideo", "-"], binario=True)
+            cols = [x for x in range(270) if any(q[y * 270 + x] > 90 for y in range(240))]
+            largura[t] = cols[-1] - cols[0]
+        self.assertAlmostEqual(largura["ÃÃÃÃ OO"], largura["AAAA OO"], delta=6)
+
+    def test_sem_arquivo_nao_monta(self):
+        p = self.grava("falta.json", {"cenas": [{"n": 1, "fala": "Oi.", "arquivo": "nao-existe.jpg"}, {"n": 2, "fala": "Oi.", "como_fazer": "filmar a loja"}]})
+        r, txt = quieto(montar.montar, p, self.d / "x.mp4")
+        self.assertEqual(r, 1)
+        self.assertIn("filmar a loja", txt)
+        self.assertFalse((self.d / "x.mp4").exists())
+
+
 class ComIA(Base):
     """A IA é trocada por respostas prontas: aqui se testa a decisão do kit, não o modelo."""
 
@@ -193,6 +230,13 @@ class ComIA(Base):
             self.assertEqual(quieto(juri.rodar_juri, self.rapido, f, self.d / "j2")[0], 1)
         with mock.patch.object(juri, "perguntar", side_effect=[sim, RuntimeError("cota"), sim]):
             self.assertEqual(quieto(juri.rodar_juri, self.rapido, f, self.d / "j3")[0], 2)
+
+    def test_uma_ia_so_faz_os_tres_papeis(self):
+        f = self.grava("u.json", REGRAS)
+        with mock.patch.object(comum.shutil, "which", side_effect=lambda p: "/x" if p in ("claude", "ffmpeg", "ffprobe") else None), \
+                mock.patch.object(juri, "perguntar", return_value='{"aprova": true, "nota": 9}') as m:
+            self.assertEqual(quieto(juri.rodar_juri, self.rapido, f, self.d / "ju")[0], 0)
+        self.assertEqual([c.args[0] for c in m.call_args_list], ["claude"] * 3)
 
     def test_juri_para_no_teto(self):
         f = self.grava("t.json", REGRAS)

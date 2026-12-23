@@ -8,6 +8,10 @@ description: Aprende o estilo de edição de vídeos curtos que a pessoa admira 
 Você é o editor. A pessoa é a dona do vídeo. O kit fica na raiz deste repositório: `python3 -m kit --help`.
 Trabalhe em `trabalho/<nome-do-estilo>/` e pare onde está escrito **PARE**.
 
+## Qual IA
+O kit usa as que estiverem instaladas. Com o Codex e o Claude Code, ele mistura as duas. Com uma só, faz tudo nela, em conversas separadas.
+Não precisa mudar nenhum comando.
+
 ## Limites
 - Copie estrutura, ritmo e motivo. Nunca o vídeo, o roteiro, a marca, a música ou o rosto de outra pessoa.
 - Nunca prometa que o vídeo vai viralizar. Diferença entre grupos é pista.
@@ -36,11 +40,15 @@ tomadas: onde ficar, para onde olhar, quantos segundos. `python3 -m kit conferir
 **PARE: mostre o plano, as tomadas e o que custa crédito.**
 
 ## 5. Testar os 3 primeiros segundos
-Monte só a abertura. `python3 -m kit gancho abertura.mp4 <pasta> --assunto "<o que o vídeo quer dizer>"`.
+Monte só a abertura (o `montar` do passo 6 aceita um plano só com a primeira cena). `python3 -m kit gancho abertura.mp4 <pasta> --assunto "<o que o vídeo quer dizer>"`.
 Uma conversa nova, que não conhece o projeto, diz do que é o vídeo. Não entendeu = refaça a abertura antes de montar o resto.
 
 ## 6. Montar e passar pelos três revisores
-Monte com a ferramenta que a pessoa já usa (exemplo em código: `exemplo/montar.py`). Depois:
+Para cada frase, peça ou localize o arquivo (foto ou vídeo) e escreva no plano `arquivo`, `texto` (a manchete da tela) e, em vídeo,
+`inicio` (o segundo em que a parte boa começa). Os caminhos são relativos à pasta do `plano.json`. A pessoa grava uma fala por frase:
+`1.wav`, `2.wav`… (serve `.m4a` do celular). Então: `python3 -m kit montar plano.json video.mp4 --vozes <pasta>`.
+Isso basta para quem não usa editor nenhum. Quem já tem um editor segue o mesmo plano nele. Para gráficos animados, veja `exemplo/montar.py`.
+Depois:
 `python3 -m kit testar regras.json video.mp4` e `python3 -m kit juri video.mp4 regras.json <pasta>`.
 Conserte o que apontarem e rode de novo. O teto é de 4 rodadas; passou disso, o problema está no plano ou nas regras.
 Revisor que não respondeu não conta como sim. Se dois revisores se contradizem, não fique trocando de lado: mostre os dois à pessoa.

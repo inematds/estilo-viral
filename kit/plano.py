@@ -17,7 +17,7 @@ def criar(roteiro, saida):
         raise SystemExit("o roteiro está vazio")
     if Path(saida).exists():
         raise SystemExit(f"{saida} já existe; apague ou use outro nome")
-    gravar(saida, {"cenas": [{"n": n, "fala": f, "imagem": "", "origem": "", "como_fazer": "", "por_que": "", "regra": "",
+    gravar(saida, {"cenas": [{"n": n, "fala": f, "imagem": "", "origem": "", "como_fazer": "", "arquivo": "", "texto": "", "por_que": "", "regra": "",
                               "transicao": "fim" if n == len(fs) else ""} for n, f in enumerate(fs, 1)]})
     print(f"{len(fs)} frases → {saida}. Preencha a imagem, a origem, o porquê, a regra e a transição de cada uma.")
     return 0

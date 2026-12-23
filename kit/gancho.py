@@ -1,7 +1,7 @@
 """Passo 6: o teste dos 3 segundos. Quem nunca viu o projeto entende do que se trata?"""
 from pathlib import Path
 
-from .comum import extrai_json, gravar, perguntar, precisa, rodar
+from .comum import extrai_json, gravar, motores_prontos, perguntar, precisa, rodar
 from .quadros import folha
 
 LEITOR = """Estas são imagens dos 3 primeiros segundos de um vídeo curto, em ordem, da esquerda para a direita.
@@ -28,7 +28,8 @@ def preparar(video, pasta):
     return p / "gancho.jpg"
 
 
-def testar(video, pasta, assunto, leitor="codex", juiz=None):
+def testar(video, pasta, assunto, leitor=None, juiz=None):
+    leitor = leitor or motores_prontos()[0]
     img = preparar(video, pasta)
     try:
         leitura = perguntar(leitor, LEITOR, [img])
