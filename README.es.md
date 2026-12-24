@@ -30,6 +30,28 @@ Copia el motivo y la estructura, nunca la escena, la marca ni el rostro de otra 
 - Descargar videos de otras personas. Tú entregas archivos que puedes usar y estos quedan fuera del repositorio (`trabalho/`).
 - Filmar o generar escenas por su cuenta. El kit arma el video con las fotos, los videos y la voz que le entregues. El plan te dice qué falta y `pedidos` prepara el texto para que lo pegues en un generador. Probamos una imagen hecha con Codex, desde el pedido hasta el montaje. **Todavía no hemos probado un generador de video** con este kit.
 
+## Qué incluye el kit
+
+Este kit te ayuda a descubrir por qué funciona la edición de un video corto y a aplicar ese estilo al tuyo, con reglas claras y pruebas antes de publicar. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Comparador de videos](kit/comparar.py)**: mide 13 aspectos de la edición y muestra qué distingue a los videos que funcionaron de los que fallaron. Los resultados sirven como pistas.
+- **[Ficha del porqué](kit/quadros.py)**: extrae los fotogramas del video, prepara la ficha que completa la IA e identifica lo que se repite en dos o más videos.
+- **[Reglas del estilo](kit/regras.py)**: revisa hasta 10 reglas, comprueba si tu video las cumple y ajusta una regla a partir de tus comentarios.
+- **[Plan y pedidos para generar escenas](kit/plano.py)**: divide el guion en frases, exige una imagen para cada una y redacta los pedidos para generar las escenas que faltan.
+- **[Prueba de los 3 segundos](kit/gancho.py)**: muestra solo el inicio a una IA que no conoce el proyecto y te dice si entendió de qué trata el video.
+- **[Montaje del video](kit/montar.py)**: combina tus fotos, videos y voz en un video vertical con un título y subtítulos. Si todavía no hay voz, genera una vista previa sin sonido.
+- **[Tres revisores de IA](kit/juri.py)**: evalúan la claridad, el ritmo y el estilo a partir de fotogramas fijos, en hasta cuatro rondas. Tú compruebas el sonido y el movimiento.
+
+**Qué más incluye**
+
+- **[Instrucciones para tu IA (en portugués)](skill/estilo-viral/SKILL.md)**: guía a Codex o a Claude Code en cada paso y le indica cuándo detenerse para esperar tu visto bueno.
+- **[Playbook con pedidos listos para usar](PLAYBOOK.es.md)**: te guía desde una carpeta vacía hasta el video terminado, con textos para pegar en la IA y soluciones a errores comunes.
+- **[Ejemplo completo](exemplo/)**: muestra un caso real con la comparación, las reglas, el plan, las imágenes, la voz y las evaluaciones de los revisores, que no se pusieron de acuerdo.
+- **[Comparación a ciegas](kit/duelo.py)**: compara los fotogramas de tu video con los del video de referencia sin identificar de cuál vienen, en orden aleatorio, y señala la falla más importante.
+- **[Revisión de tu computadora](kit/pronto.py)**: comprueba si tienes Python y FFmpeg (el programa que abre los videos), verifica que tu IA responda y te dice qué falta.
+
 ---
 
 ## Instalación técnica

@@ -29,6 +29,28 @@ Copie o motivo e a estrutura, nunca a cena, a marca ou o rosto de outra pessoa. 
 - Baixar vídeo de outra pessoa. Você entrega arquivos que pode usar, e eles ficam fora do repositório (`trabalho/`).
 - Filmar ou gerar cenas sozinho. O kit monta com as fotos, os vídeos e a voz que você entregar. O plano diz o que falta e o `pedidos` escreve o texto para você colar em um gerador. Testamos uma imagem feita no Codex, do pedido à montagem; gerador de vídeo **ainda não foi testado** neste kit.
 
+## O que vem no kit
+
+Este kit serve para descobrir por que a edição de um vídeo curto funciona e usar esse estilo no seu, com regras claras e testes antes de publicar. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Comparador de vídeos](kit/comparar.py)**: mede 13 pontos da edição e mostra o que muda entre os vídeos que deram certo e os que falharam. É pista, não prova.
+- **[Ficha dos porquês](kit/quadros.py)**: tira quadros do vídeo, cria a ficha que a IA preenche e separa o que se repete em 2 vídeos ou mais.
+- **[Regras do estilo](kit/regras.py)**: confere até 10 regras, mede o seu vídeo contra elas e troca uma regra quando você comenta.
+- **[Plano e pedidos de cena](kit/plano.py)**: separa o roteiro em frases, cobra uma imagem para cada uma e escreve o pedido das cenas a gerar.
+- **[Teste dos 3 segundos](kit/gancho.py)**: mostra só a abertura a uma IA que não conhece o projeto e diz se ela entendeu o assunto.
+- **[Montador de vídeo](kit/montar.py)**: junta suas fotos, vídeos e voz num vídeo em pé, com manchete e legenda. Sem voz, sai uma prévia muda.
+- **[Três revisores de IA](kit/juri.py)**: julga clareza, ritmo e estilo por quadros parados, em até 4 rodadas. Som e movimento ficam para você conferir.
+
+**O que vem junto**
+
+- **[Instruções para a sua IA](skill/estilo-viral/SKILL.md)**: guia o Codex ou o Claude Code em cada etapa e manda parar para esperar o seu sim.
+- **[Playbook com pedidos prontos](PLAYBOOK.md)**: ensina o caminho da pasta vazia ao vídeo, com textos para colar na IA e consertos para erros comuns.
+- **[Exemplo completo](exemplo/)**: mostra um caso real, com comparação, regras, plano, imagens, voz e as notas dos revisores, que não chegaram a um acordo.
+- **[Duelo às cegas](kit/duelo.py)**: compara os quadros do seu vídeo com os da referência, sem nomes e em ordem sorteada, e aponta a maior falha.
+- **[Conferência do computador](kit/pronto.py)**: confere o Python, o FFmpeg (programa que abre vídeos) e se a sua IA responde, e diz o que falta.
+
 ---
 
 ## Instalação técnica

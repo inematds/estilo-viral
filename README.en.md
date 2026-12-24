@@ -30,6 +30,28 @@ Copy the reasoning and structure, never someone else's scene, brand, or face. Do
 - That the kit will download someone else's video. You provide files you can use, and they stay outside the repository (`trabalho/`).
 - Film or generate scenes on its own. The kit puts your video together using the photos, clips, and voice recording you provide. The plan shows what’s missing, and `pedidos` writes prompts you can paste into a generator. We tested the full process with a Codex-generated image, from prompt to final edit. **Video generation hasn’t been tested yet** with this kit.
 
+## What’s in the kit
+
+This kit helps you figure out why the editing in a short video works and apply that style to your own video, with clear rules and tests before you publish. Here’s what you get:
+
+**The main parts**
+
+- **[Video comparison](kit/comparar.py)**: measures 13 aspects of the editing and shows what differs between videos that worked and videos that fell flat. Treat the differences as clues.
+- **[Frame analysis worksheet](kit/quadros.py)**: pulls frames from the video, creates a worksheet for the AI to fill out, and highlights details that show up in at least two videos.
+- **[Style rules](kit/regras.py)**: checks up to 10 rules, measures your video against them, and revises a rule based on your feedback.
+- **[Editing plan and scene prompts](kit/plano.py)**: breaks the script into sentences, makes sure each one has its own image, and writes prompts for the scenes you need to generate.
+- **[Three-second test](kit/gancho.py)**: shows only the opening to an AI with no project context and tells you whether it understood what the video was about.
+- **[Video assembly](kit/montar.py)**: puts your photos, video clips, and voice recording together into a vertical video with a headline and captions. If you skip the voice recording, you get a silent preview.
+- **[Three AI reviewers](kit/juri.py)**: assesses clarity, pacing, and style from still frames in up to four rounds. You check the sound and motion yourself.
+
+**What’s included**
+
+- **[Instructions for your AI (in Portuguese)](skill/estilo-viral/SKILL.md)**: guides Codex or Claude Code through each step and tells it when to pause for your approval.
+- **[Playbook with ready-to-use prompts](PLAYBOOK.en.md)**: takes you from an empty folder to a finished video, with prompts you can paste into your AI and fixes for common errors.
+- **[Complete example](exemplo/)**: walks through a real example with the comparison, rules, plan, images, voice recording, and notes from reviewers who disagreed.
+- **[Blind comparison](kit/duelo.py)**: compares frames from your video with frames from the reference video, hides their labels, shuffles their order, and points out the biggest weakness.
+- **[Setup check](kit/pronto.py)**: checks Python and FFmpeg (the program that opens video files), tests whether your AI responds, and tells you what’s missing.
+
 ---
 
 ## Technical setup
