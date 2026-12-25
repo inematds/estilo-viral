@@ -30,6 +30,14 @@ Copy the reasoning and structure, never someone else's scene, brand, or face. Do
 - That the kit will download someone else's video. You provide files you can use, and they stay outside the repository (`trabalho/`).
 - Film or generate scenes on its own. The kit puts your video together using the photos, clips, and voice recording you provide. The plan shows what’s missing, and `pedidos` writes prompts you can paste into a generator. We tested the full process with a Codex-generated image, from prompt to final edit. **Video generation hasn’t been tested yet** with this kit.
 
+## How much it costs
+
+The guide and the kit are free. You need a paid subscription to Codex or Claude Code (one is enough; check the price on the official site). The kit doesn't charge per use: the AI uses your plan's limit. There's only an extra cost if you generate scenes on a paid service.
+
+- **🧠 AI:** Writes the whys, the rules, and the plan. It also runs the 3-second test and plays the three reviewers. All of it uses your plan's limit.
+- **⚙️ Software, no AI:** Measures and compares videos, pulls frames, checks the rules and the plan, writes the scene prompts, and edits the video together. It runs on your computer without using any AI.
+- **🔌 External service:** The kit doesn't call any paid API. If a scene is missing, you take the prompt to the generator you prefer. It may charge you, and that bill is yours.
+
 ## What’s in the kit
 
 This kit helps you figure out why the editing in a short video works and apply that style to your own video, with clear rules and tests before you publish. Here’s what you get:

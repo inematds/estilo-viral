@@ -29,6 +29,14 @@ Copie o motivo e a estrutura, nunca a cena, a marca ou o rosto de outra pessoa. 
 - Baixar vídeo de outra pessoa. Você entrega arquivos que pode usar, e eles ficam fora do repositório (`trabalho/`).
 - Filmar ou gerar cenas sozinho. O kit monta com as fotos, os vídeos e a voz que você entregar. O plano diz o que falta e o `pedidos` escreve o texto para você colar em um gerador. Testamos uma imagem feita no Codex, do pedido à montagem; gerador de vídeo **ainda não foi testado** neste kit.
 
+## Quanto custa
+
+O guia e o kit são gratuitos. Você precisa ter assinatura paga do Codex ou do Claude Code (basta uma; confira o preço no site oficial). O kit não cobra por uso: a IA gasta o limite do seu plano. Só há custo extra se você gerar cenas em um serviço pago.
+
+- **🧠 IA:** Escreve os porquês, as regras e o plano. Também faz o teste dos 3 segundos e o papel dos três revisores. Tudo gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** Mede e compara vídeos, tira quadros, confere regras e plano, escreve os pedidos de cena e monta o vídeo. Roda no seu computador, sem gastar IA.
+- **🔌 Serviço externo:** O kit não chama nenhuma API paga. Se faltar uma cena, você leva o pedido ao gerador que quiser. Ele pode cobrar, e a conta é sua.
+
 ## O que vem no kit
 
 Este kit serve para descobrir por que a edição de um vídeo curto funciona e usar esse estilo no seu, com regras claras e testes antes de publicar. Para isso, você recebe:

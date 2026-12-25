@@ -30,6 +30,14 @@ Copia el motivo y la estructura, nunca la escena, la marca ni el rostro de otra 
 - Descargar videos de otras personas. Tú entregas archivos que puedes usar y estos quedan fuera del repositorio (`trabalho/`).
 - Filmar o generar escenas por su cuenta. El kit arma el video con las fotos, los videos y la voz que le entregues. El plan te dice qué falta y `pedidos` prepara el texto para que lo pegues en un generador. Probamos una imagen hecha con Codex, desde el pedido hasta el montaje. **Todavía no hemos probado un generador de video** con este kit.
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos. Necesitas tener una suscripción de pago de Codex o de Claude Code (con una basta; consulta el precio en el sitio oficial). El kit no cobra por uso: la IA gasta el límite de tu plan. Solo hay un costo extra si generas escenas en un servicio de pago.
+
+- **🧠 IA:** Escribe los porqués, las reglas y el plan. También hace la prueba de los 3 segundos y el papel de los tres revisores. Todo gasta el límite de tu plan.
+- **⚙️ Programa, sin IA:** Mide y compara videos, saca fotogramas, revisa las reglas y el plan, escribe los prompts de escena y arma el video. Se ejecuta en tu computadora, sin gastar IA.
+- **🔌 Servicio externo:** El kit no llama a ninguna API de pago. Si falta una escena, llevas el prompt al generador que prefieras. Ese generador puede cobrar, y la cuenta es tuya.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a descubrir por qué funciona la edición de un video corto y a aplicar ese estilo al tuyo, con reglas claras y pruebas antes de publicar. Para eso, recibes lo siguiente:
