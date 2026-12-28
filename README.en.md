@@ -6,6 +6,8 @@
 
 📖 User guide: **https://inematds.github.io/estilo-viral/guia/en/** · 🛠️ [Build from scratch (PLAYBOOK)](PLAYBOOK.en.md)
 
+🎬 Video: [Copied the editing and it didn't work? Copy the reason behind each image with Estilo Viral](https://www.youtube.com/watch?v=RI-WfXVd7yA) (3 min 30 s, in Portuguese)
+
 ## What it is
 
 You copied the cuts, lettering, and colors of a video that took off, but yours went nowhere. Estilo Viral is a free kit

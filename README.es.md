@@ -6,6 +6,8 @@
 
 📖 Guía de uso: **https://inematds.github.io/estilo-viral/guia/es/** · 🛠️ [Construir desde cero (PLAYBOOK)](PLAYBOOK.es.md)
 
+🎬 Video: [¿Copiaste la edición y no funcionó? Copia el motivo de cada imagen con Estilo Viral](https://www.youtube.com/watch?v=RI-WfXVd7yA) (3 min 30 s, en portugués)
+
 ## Qué es
 
 Copiaste los cortes, las letras y los colores de un video que se hizo viral, pero el tuyo no despegó. Estilo Viral es un kit gratuito
